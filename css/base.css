@@ -1,0 +1,53 @@
+/* Ninth Pour - base.css
+   Design tokens, reset, typographic base */
+
+/* ============ tokens ============ */
+:root{
+  --canvas:#181310;
+  --canvas-2:#1F1814;
+  --panel:#241C17;
+  --line:#3A2E26;
+  --line-strong:#5A483C;
+  --line-interactive:#7E6957;   /* controls need 3:1, hairlines never make it */
+  --accent:#A9C089;
+  --accent-hover:#C4D9A6;
+  --accent-muted:#55684A;
+  --accent-dim:#93A87A;
+  --text:#F2E9DE;
+  --text-2:#BCAC9C;
+  --text-3:#9C8D80;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Karla",-apple-system,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --ease-soft:cubic-bezier(.4,0,.2,1);
+  --tshadow:0 1px 2px rgba(5,5,10,.95),0 3px 12px rgba(5,5,10,.78),0 10px 44px rgba(5,5,10,.8);
+  --pad:clamp(20px,5vw,72px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;overflow-x:clip}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--canvas);color:var(--text);
+  font-family:var(--body);font-size:clamp(16px,1.05vw,18px);line-height:1.65;
+  font-synthesis-weight:none;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.02;letter-spacing:-.015em;margin:0;
+  font-variation-settings:"SOFT" 50,"WONK" 1}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+::selection{background:var(--accent);color:#12100D}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--accent);color:#12100D;
+  padding:12px 18px;font-family:var(--mono);font-size:13px;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+
+/* an author display rule beats the UA's [hidden], and several below set one,
+   so hidden is made to mean hidden */
+[hidden]{display:none !important}
+
+/* runtime.js sets this when the tab goes to the background: an animation nobody
+   is looking at should not be costing anybody a battery */
+body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused !important}

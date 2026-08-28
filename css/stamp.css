@@ -1,0 +1,70 @@
+/* Ninth Pour - stamp.css
+   S2 - the bag, the stamp, the roast date */
+
+/* S2 stamp */
+.stampgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);
+  gap:clamp(36px,6vw,86px);align-items:center}
+.bagwrap{display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:clamp(20px,2.6vw,32px);min-height:min(64vh,460px)}
+/* the stamp and the date are pinned to the bag, not to the column, so the label
+   underneath can sit in normal flow and never lands on the bag's bottom edge */
+/* the stage is exactly the bag's box, so 1cqw is one percent of the bag and the
+   printed date can be sized as a proportion of it instead of a fixed 16px that
+   grew wider than the bag on a phone */
+.bagstage{position:relative;display:flex;justify-content:center;align-items:center;
+  width:min(300px,70%);container-type:inline-size}
+.bag{width:100%;color:var(--line-strong)}
+.bag .body{fill:#221A15;stroke:currentColor;stroke-width:2}
+.bag .fold{fill:#2C2219;stroke:currentColor;stroke-width:2}
+.bag .seam{stroke:var(--line);stroke-width:1.5;stroke-dasharray:5 6}
+.bagdate{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%) rotate(-5.5deg);
+  font-family:var(--mono);font-size:5.33cqw;letter-spacing:.09em;color:var(--accent);
+  opacity:0;text-align:center;line-height:1.45;pointer-events:none;white-space:nowrap;
+  border:1.5px solid var(--accent-dim);border-radius:5px;padding:3cqw 5cqw 2.67cqw;
+  background:rgba(169,192,137,.07)}
+.bagdate small{display:block;font-size:3.17cqw;letter-spacing:.24em;color:var(--accent-dim);margin-bottom:1cqw}
+.stamped .bagdate{opacity:1;filter:blur(0)}
+
+.stampbtn{position:absolute;left:50%;top:57%;width:170px;height:170px;padding:0;
+  transform:translate(-50%,-50%) translateY(calc(-42px + 42px*var(--hp,0))) scale(calc(1 - .07*var(--hp,0)));
+  background:none;border:0;cursor:pointer;color:var(--accent);touch-action:none;
+  transition:filter .3s var(--ease)}
+.stampbtn svg{width:100%;height:100%;filter:drop-shadow(0 calc(16px - 12px*var(--hp,0)) calc(22px - 14px*var(--hp,0)) rgba(0,0,0,.55))}
+.stampbtn .ring{fill:none;stroke:currentColor;stroke-width:2.4;opacity:calc(.5 + .5*var(--hp,0))}
+.stampbtn .ring2{fill:none;stroke:currentColor;stroke-width:1;opacity:calc(.32 + .38*var(--hp,0))}
+.stampbtn .arc{font-family:var(--mono);font-size:9.3px;letter-spacing:.28em;fill:currentColor;
+  opacity:calc(.55 + .45*var(--hp,0))}
+.stampbtn .mid{font-family:var(--mono);font-size:9px;letter-spacing:.2em;fill:var(--text-2);text-anchor:middle}
+.stampbtn .day{font-family:var(--display);font-size:25px;font-weight:700;fill:var(--text);text-anchor:middle}
+.stampbtn .prog{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;
+  stroke-dasharray:471;stroke-dashoffset:calc(471 - 471*var(--hp,0));transform:rotate(-90deg);
+  transform-origin:center;opacity:.9}
+.stampbtn.landed{animation:thud .5s var(--ease) forwards}
+@keyframes thud{0%{transform:translate(-50%,-50%) translateY(0) scale(.93)}
+  38%{transform:translate(-50%,-50%) translateY(5px) scale(.88)}
+  100%{transform:translate(-50%,-50%) translateY(0) scale(.93)}}
+.stampbtn.lifted{animation:none !important;opacity:0;pointer-events:none;
+  transform:translate(-50%,-50%) translateY(-58px) scale(1.04);
+  transition:opacity .75s var(--ease) .06s,transform .9s var(--ease)}
+/* The stamp starts lifting at 560ms and is clear of the bag by about 1.1s.
+   The ink was fading up from 340ms, so the date arrived underneath a stamp that
+   was still sitting on it, which is what made it feel switched on rather than
+   printed. It now waits for the stamp to move, and soaks in rather than
+   appearing: blur to sharp over 1.1s, fully set at about 1.95s. */
+.bagdate{filter:blur(3.5px);
+  transition:opacity 1.1s var(--ease) .85s, filter 1.1s var(--ease) .85s}
+.holdlabel{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--text-2);text-align:center;max-width:100%;
+  transition:color .4s var(--ease),opacity .4s var(--ease)}
+.stamped .holdlabel{color:var(--accent)}
+
+.facts{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:18px}
+.facts li{display:flex;gap:16px;align-items:flex-start;opacity:.5;
+  transition:opacity .6s var(--ease),transform .6s var(--ease);transform:translateX(-6px)}
+.facts li .n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--accent-dim);
+  padding-top:5px;flex:none;width:24px}
+.lit .facts li .n{color:var(--accent)}
+.facts li p{color:var(--text-2);max-width:44ch}
+.lit .facts li{opacity:1;transform:none}
+.lit .facts li:nth-child(2){transition-delay:.16s}
+.lit .facts li:nth-child(3){transition-delay:.32s}

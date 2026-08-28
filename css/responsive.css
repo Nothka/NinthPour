@@ -1,0 +1,40 @@
+/* Ninth Pour - responsive.css
+   The five static-hero gates and reduced motion. Loads last on purpose. */
+
+/* ============ the five static-hero gates ============ */
+@media (max-width: 720px),
+       (orientation: portrait) and (max-width: 1024px),
+       (orientation: portrait) and (pointer: coarse),
+       (orientation: landscape) and (pointer: coarse) and (max-height: 560px),
+       (prefers-reduced-motion: reduce){
+  .hero{display:none}
+  .statichero{display:flex}
+}
+@media (max-height:560px){.cue{display:none}}
+
+@media (max-width:1020px){
+  .stampgrid{grid-template-columns:1fr}
+  .stampgrid>.bagwrap{order:2;margin-top:10px}
+  .stampgrid>div:not(.bagwrap){order:1}
+  .quotes{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:38px}
+  .steps::before{display:none}
+  .row{grid-template-columns:1fr;gap:10px}
+  .row .date{justify-self:start}
+}
+@media (max-width:640px){
+  .qa .ans p{padding-right:0}
+}
+
+/* ============ reduced motion ============ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;transition-delay:0s !important}
+  .rise{opacity:1;transform:none}
+  .drawrule line{stroke-dashoffset:0}
+  .steps::before{transform:scaleX(1)}
+  .facts li{opacity:1;transform:none}
+  .env{transform:none}
+  .motes{display:none}
+  .stampbtn{transform:translate(-50%,-50%) scale(.965)}
+  .pourline path{stroke-dasharray:none !important;stroke-dashoffset:0 !important}
+}

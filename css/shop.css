@@ -1,0 +1,75 @@
+/* Ninth Pour - shop.css
+   S6 - the shelves, the product cards, the print on the bags */
+
+/* S6 shop */
+.shelf{margin-top:clamp(38px,5vw,60px)}
+.shelfh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  font-size:clamp(19px,2vw,24px);letter-spacing:-.014em;
+  padding-bottom:14px;border-bottom:1px solid var(--line)}
+.shelfh span{font-family:var(--mono);font-size:11px;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--accent);font-weight:400}
+.shelf .shop{margin-top:26px}
+.shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,28px);margin-top:52px}
+.prod{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:transform .5s var(--ease),border-color .5s var(--ease)}
+.prod:hover{transform:translateY(-4px);border-color:var(--line-strong)}
+
+/* the photograph, and the print that sits on the bag inside it.
+   .shot is the container the print measures itself against, so the lettering
+   scales with the card instead of drifting off the bag at other widths. */
+.shot{position:relative;aspect-ratio:560/585;overflow:hidden;background:#241C17;
+  isolation:isolate;container-type:inline-size}
+.shot img{display:block;width:100%;height:100%;object-fit:cover}
+/* --ps keeps the print in proportion to its own bag: the three bags are not the
+   same width in frame, so type measured against the card alone would look big on
+   the narrow bag and lost on the wide one. --u is the base unit, bumped on narrow
+   cards so the smallest line never falls under about 8px. */
+.print{--ps:1;--u:1cqw;position:absolute;display:flex;flex-direction:column;align-items:center;
+  text-align:center;font-size:13px;line-height:1.1;pointer-events:none}
+.pmark{width:calc(5.2*var(--u)*var(--ps));height:calc(6.24*var(--u)*var(--ps));
+  margin-bottom:calc(2.4*var(--u)*var(--ps))}
+.pbrand{font-family:var(--body);font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+  font-size:calc(2.4*var(--u)*var(--ps))}
+.prule{display:block;width:44%;height:1px;background:currentColor;opacity:.45;
+  margin:calc(2.2*var(--u)*var(--ps)) 0}
+.pname{font-family:var(--display);font-weight:600;letter-spacing:-.012em;line-height:1;
+  font-size:calc(6.6*var(--u)*var(--ps))}
+.porigin{font-family:var(--mono);letter-spacing:.13em;text-transform:uppercase;opacity:.74;
+  line-height:1.5;white-space:nowrap;font-size:calc(1.95*var(--u)*var(--ps));
+  margin-top:calc(2.2*var(--u)*var(--ps))}
+/* multiply lets the dark ink pick up the bag's own shading, the way print does.
+   the brown bag gets light ink instead, so it stays a plain paint layer. */
+.print-light{--ps:1;   left:31.1%;right:31.1%;top:31.2%;color:#2E241C;mix-blend-mode:multiply;opacity:.93}
+.print-dark {--ps:1.1; left:29.3%;right:29.3%;top:24.6%;color:#F1E7D9;opacity:.9}
+.print-decaf{--ps:.91; left:32.8%;right:32.8%;top:25.6%;color:#1B2718;mix-blend-mode:multiply;opacity:.95}
+/* the rotating shelf: same rules, measured off each new bag's own crop */
+.print-kenya{--ps:.82; left:34.48%;right:34.48%;top:26.8%;color:#FFF7EE;opacity:.94}
+.print-sumatra{--ps:.71; left:36.65%;right:36.65%;top:23.0%;color:#1C232B;mix-blend-mode:multiply;opacity:.93}
+.print-guate{--ps:.88; left:33.30%;right:33.30%;top:28.1%;color:#2E2410;mix-blend-mode:multiply;opacity:.93}
+@container (max-width:430px){ .print{--u:1.22cqw} }
+
+/* the kit is branded the way real coffee gear is: one small mark, not a wordmark */
+.stamp{position:absolute;display:block;color:#2E241C;opacity:.62;mix-blend-mode:multiply;
+  pointer-events:none}
+.stamp svg{width:100%;height:100%;display:block}
+/* positions measured off each object's own crop, not guessed: the grinder's
+   body sits right of centre because the crank arm pulls its bounding box left */
+.stamp-dripper{left:47%;top:42%;width:5.4%;height:6.5%;opacity:.88}
+.stamp-grinder{left:58.8%;top:62%;width:5%;height:6%;color:#241A0E;opacity:.9}
+.stamp-mug{left:49.9%;top:56%;width:6%;height:7.2%;color:#14200E;opacity:.92}
+
+.pinfo{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.pinfo h3{font-size:21px;letter-spacing:-.012em}
+.pinfo p{color:var(--text-2);font-size:15px;margin-top:9px}
+.pmeta{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--accent);margin-top:14px;display:block}
+.buy{display:flex;gap:11px;align-items:center;margin-top:auto;padding-top:20px;flex-wrap:wrap}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line-interactive);border-radius:999px}
+.qty button{width:36px;height:36px;background:none;border:0;color:var(--text);font-size:17px;
+  cursor:pointer;line-height:1;border-radius:999px;
+  transition:background .3s var(--ease),color .3s var(--ease)}
+.qty button:hover{background:rgba(169,192,137,.1);color:var(--accent)}
+.qval{min-width:24px;text-align:center;font-family:var(--mono);font-size:14px;color:var(--text)}
+.add{flex:1;min-width:126px}
+.prod.added .add{background:var(--accent-hover);border-color:var(--accent-hover)}

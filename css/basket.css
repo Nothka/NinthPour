@@ -1,0 +1,42 @@
+/* Ninth Pour - basket.css
+   The lines inside the basket, and the demo notice */
+
+.bempty{color:var(--text-2);margin-top:14px;font-size:14.5px;line-height:1.65}
+.blines{list-style:none;margin:18px 0 0;padding:0}
+.blines:empty{margin:0}
+/* two rows per line, because a name, a stepper, a price and a remove control
+   will not sit side by side in a 392px panel without everything going tiny */
+.bline{display:grid;grid-template-columns:1fr auto;gap:10px 12px;align-items:center;
+  padding:14px 0;border-bottom:1px solid var(--line)}
+.bline .bn{grid-column:1;color:var(--text);font-size:16px}
+.bline .bn small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+  color:var(--text-2);margin-top:4px}
+.bline .bp{grid-column:2;justify-self:end;align-self:start;padding-top:2px;
+  font-family:var(--mono);font-size:14px;color:var(--text)}
+.bline .bqty{grid-column:1;justify-self:start}
+.bline .bqty button{width:30px;height:30px;font-size:15px}
+.bline .bqty .qval{min-width:22px;font-size:13px}
+.bline .brm{grid-column:2;justify-self:end;background:none;border:1px solid transparent;
+  color:var(--text-3);cursor:pointer;font-size:18px;line-height:1;padding:4px 9px 6px;border-radius:8px;
+  transition:color .3s var(--ease),border-color .3s var(--ease)}
+.bline .brm:hover{color:var(--accent);border-color:var(--line-strong)}
+.btotals{margin-top:18px;display:grid;gap:9px;font-family:var(--mono);font-size:13px;color:var(--text-2)}
+.btotals div{display:flex;justify-content:space-between;gap:16px}
+.btotals .grand{color:var(--text);font-size:17px;padding-top:12px;border-top:1px solid var(--line)}
+.bact{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+.bact #bcheckout{flex:1;min-width:120px}
+.bact .btn[disabled]{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
+.demo{margin-top:22px;border:1px solid var(--accent-dim);border-radius:14px;padding:20px 22px;
+  background:rgba(169,192,137,.07);display:none}
+.demo.show{display:block}
+.demo h4{font-family:var(--mono);font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:11px;font-weight:400}
+.demo p{color:var(--text-2);font-size:15px}
+/* this is the honesty line, so it is not allowed to be the faintest text on the page */
+.demo .dsmall{margin-top:11px;font-size:13.5px;color:var(--text-2)}
+#prices .post{margin:clamp(26px,3.4vw,38px) auto 0;max-width:60ch;text-align:center;
+  font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;color:var(--text-2);line-height:1.7}
+
+@media (max-width:900px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.shop{grid-template-columns:minmax(0,1fr)}
+  .shop .prod{max-width:440px;margin:0 auto;width:100%}}

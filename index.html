@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ninth Pour, small roasts dated on the bag</title>
+<meta name="description" content="Small batch coffee roasted the week it ships, with the roast date printed on the front of the bag.">
+<meta name="theme-color" content="#181310">
+<!-- the mark: a nine drawn as a pour, the ring is the cup and the tail is the stream -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23181310'/%3E%3Ccircle cx='16' cy='11.4' r='5' fill='none' stroke='%23A9C089' stroke-width='2.1'/%3E%3Cpath d='M20.8 13.4C20.4 19.8 18.4 23.4 14.6 26.6' fill='none' stroke='%23A9C089' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E">
+<!-- DEPLOY STEP: patch og:url and og:image with the live absolute URL before zipping -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ninth Pour, small roasts dated on the bag">
+<meta property="og:description" content="Small batch coffee roasted the week it ships, with the roast date printed on the front of the bag.">
+<meta property="og:url" content="REPLACE_WITH_LIVE_URL">
+<meta property="og:image" content="REPLACE_WITH_LIVE_URL/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:SOFT,WONK,opsz,wght@50,1,9..144,400..700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- One file per part of the page. Order is the cascade: base first,
+     responsive.css last, because that is where the static-hero gates and
+     reduced motion live and they have to be able to overrule everything. -->
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/atmosphere.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/panels.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/stamp.css">
+<link rel="stylesheet" href="css/steps.css">
+<link rel="stylesheet" href="css/coffees.css">
+<link rel="stylesheet" href="css/quotes.css">
+<link rel="stylesheet" href="css/shop.css">
+<link rel="stylesheet" href="css/basket.css">
+<link rel="stylesheet" href="css/pricing.css">
+<link rel="stylesheet" href="css/faq.css">
+<link rel="stylesheet" href="css/cta.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="env" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="motes" id="motes" aria-hidden="true"></div>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#top">
+    <svg class="bmark" viewBox="0 0 40 48" fill="none" aria-hidden="true"><circle cx="20" cy="15.5" r="9.2" stroke="currentColor" stroke-width="2.8"/><path d="M28.9 19.2C28.2 31 24.4 37.6 17.4 43.6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+    Ninth Pour
+  </a>
+  <div class="navlinks">
+    <button type="button" class="iconbtn" id="accountbtn"
+            aria-expanded="false" aria-controls="accountpanel" aria-label="Your account">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="8.6" r="3.9" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M4.9 20.2c.5-3.7 3.5-6 7.1-6s6.6 2.3 7.1 6"
+              stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <button type="button" class="iconbtn basketbtn" id="basketbtn"
+            aria-expanded="false" aria-controls="basketpanel" aria-label="Basket, empty">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4.7 8.5h14.6l-1.15 10.9a2.1 2.1 0 0 1-2.09 1.88H7.94a2.1 2.1 0 0 1-2.09-1.88z"
+              stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M9.1 10.6V7.1a2.9 2.9 0 0 1 5.8 0v3.5"
+              stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      <span class="bbadge" id="bbadge" hidden>0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- the basket lives here so it is reachable from any point in the page -->
+<div class="bscrim" id="bscrim" hidden></div>
+<div class="bpanel" id="basketpanel" role="dialog" aria-label="Your basket" hidden>
+  <div class="bphead">
+    <h2>Your basket <span class="count" id="bcount">empty</span></h2>
+    <button type="button" class="bpclose" id="bpclose" aria-label="Close the basket">&times;</button>
+  </div>
+  <p class="bempty" id="bempty">Nothing in it yet. Every bag is €14 and postage is on us.</p>
+  <ul class="blines" id="blines"></ul>
+  <div class="btotals" id="btotals" hidden>
+    <div><span id="bsublabel">Bags</span><span id="bsub">€0</span></div>
+    <div><span>Postage</span><span>Free</span></div>
+    <div class="grand"><span>Total</span><span id="bgrand">€0</span></div>
+  </div>
+  <div class="bact">
+    <button type="button" class="btn" id="bcheckout" disabled>Checkout</button>
+    <button type="button" class="btn ghost" id="bclear" disabled>Empty it</button>
+  </div>
+  <div class="demo" id="bdemo" role="status">
+    <h4>This is where a real shop would take your card</h4>
+    <p id="bdemotext"></p>
+    <p class="dsmall">Ninth Pour is an invented brand and this page is a portfolio piece, so the checkout stops here on purpose. Nothing is charged, no card form is shown and no order exists.</p>
+  </div>
+  <p class="bshoplink"><a href="#prices" id="bgoshop">See what is on the shelf</a></p>
+</div>
+
+<div class="bpanel apanel" id="accountpanel" role="dialog" aria-label="Your account" hidden>
+  <div class="bphead">
+    <h2>Your account</h2>
+    <button type="button" class="bpclose" id="apclose" aria-label="Close your account">&times;</button>
+  </div>
+
+  <div class="atabs" role="tablist" aria-label="Sign in or create an account">
+    <button type="button" class="atab on" id="tab-in" role="tab" aria-selected="true">Sign in</button>
+    <button type="button" class="atab"    id="tab-up" role="tab" aria-selected="false">Create account</button>
+  </div>
+
+  <form class="aform" id="accountform" novalidate>
+    <div class="afield" id="namefield" hidden>
+      <label for="acname">First name</label>
+      <input type="text" id="acname" name="name" autocomplete="given-name" placeholder="Marta">
+    </div>
+    <div class="afield">
+      <label for="acemail">Email</label>
+      <input type="email" id="acemail" name="email" autocomplete="email" inputmode="email"
+             placeholder="you@example.com" aria-describedby="acerr">
+    </div>
+    <p class="aerr" id="acerr" role="alert" hidden>That does not look like an email address.</p>
+    <button type="submit" class="btn" id="acsubmit">Send me a link</button>
+  </form>
+
+  <p class="anote">We do not do passwords. You put your email in, we send you a link, and that is the whole login. Nobody has ever thanked a coffee roaster for a password rule.</p>
+
+  <div class="demo" id="ademo" role="status">
+    <h4>Nothing was sent</h4>
+    <p id="ademotext"></p>
+    <p class="dsmall">Ninth Pour is an invented brand and this page is a portfolio piece. There are no accounts, no link goes out, and what you typed never leaves your browser.</p>
+  </div>
+</div>
+<p class="vh" id="blive" role="status" aria-live="polite"></p>
+
+<div id="top"></div>
+
+<!-- ============ scroll hero ============ -->
+<section class="hero" id="hero" aria-label="Ninth Pour">
+  <div class="stage" id="stage">
+    <div class="still" id="still" aria-hidden="true"></div>
+    <video id="herovid" preload="none" muted playsinline aria-hidden="true" tabindex="-1"></video>
+    <svg class="ring" id="ring" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3"
+              stroke-dasharray="126" style="stroke-dashoffset:var(--ld,126)"/>
+    </svg>
+    <div class="bloom" aria-hidden="true"></div>
+    <div class="scrim" aria-hidden="true"></div>
+
+    <div class="bands" id="bands">
+      <div class="band e-drift" data-a="0" data-b="0.20">
+        <span class="kickr">Small batch coffee</span>
+        <h1 data-split="char">Nine pours to get it right.</h1>
+      </div>
+      <div class="band e-punch" data-a="0.24" data-b="0.44">
+        <h2 data-split="word" data-em="2">The ninth one is yours.</h2>
+      </div>
+      <div class="band e-blur" data-a="0.48" data-b="0.68">
+        <h2 class="soft" aria-hidden="true">Roasted this week, not last season.</h2>
+        <h2 class="sharp">Roasted this week, not last season.</h2>
+      </div>
+      <div class="band e-rise" data-a="0.73" data-b="1" data-ramp="0.042">
+        <h2 data-split="word">Ninth Pour</h2>
+        <p class="sub">Small roasts. The date is on the bag.</p>
+        <div class="btnrow">
+          <a class="btn" href="#start">Start with a bag</a>
+          <a class="btn ghost" href="#date">See how it works</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cue" id="cue" aria-hidden="true"><span class="rail"></span>Scroll</div>
+  </div>
+</section>
+
+<!-- ============ static hero (phones, reduced motion) ============ -->
+<section class="statichero" id="statichero" aria-label="Ninth Pour">
+  <div class="shimg" aria-hidden="true"></div>
+  <div class="shscrim" aria-hidden="true"></div>
+  <div class="inner">
+    <span class="kickr">Small batch coffee</span>
+    <h1>Nine pours to get it right. The ninth one is yours.</h1>
+    <p class="sub">Small batch coffee, roasted this week, with the date on the bag.</p>
+    <div class="btnrow"><a class="btn" href="#start">Start with a bag</a></div>
+  </div>
+</section>
+
+<main id="main" tabindex="-1">
+<div class="pourline" aria-hidden="true">
+  <svg viewBox="0 0 42 1000" preserveAspectRatio="none">
+    <path id="pourpath" d="M21 0 C29 110, 13 210, 21 320 S29 520, 21 640 S13 830, 21 1000"/>
+  </svg>
+</div>
+
+<!-- S1 -->
+<section class="sec" id="promise">
+  <div class="wrap promise">
+    <svg class="drawrule" viewBox="0 0 2 74" aria-hidden="true"><line x1="1" y1="0" x2="1" y2="74"/></svg>
+    <span class="eyebrow rise">01 / What we actually do</span>
+    <h2 class="rise">We roast on Monday. You brew it Friday.</h2>
+    <p class="lede rise">Most coffee sits in a warehouse until somebody buys it. Ours is roasted the week it ships, in batches small enough to count, and the day it came off the drum is printed on the front of the bag where you cannot miss it.</p>
+  </div>
+</section>
+
+<!-- S2 -->
+<section class="sec alt" id="date">
+  <div class="wrap">
+    <div class="stampgrid">
+      <div class="bagwrap" id="bagwrap">
+       <div class="bagstage">
+        <svg class="bag" viewBox="0 0 200 260" aria-hidden="true">
+          <path class="fold" d="M46 30 h108 l-8 20 H54 Z"/>
+          <path class="body" d="M54 50 h92 c6 0 10 4 11 10 l10 176 c1 8-5 14-13 14 H46 c-8 0-14-6-13-14 l10-176 c1-6 5-10 11-10 Z"/>
+          <line class="seam" x1="33" y1="112" x2="167" y2="112"/>
+          <line class="seam" x1="35" y1="206" x2="165" y2="206"/>
+        </svg>
+        <div class="bagdate" id="bagdate" aria-hidden="true"><small>Roasted</small><span id="bagdatetext">00 00 00</span></div>
+        <button class="stampbtn" id="stampbtn" aria-describedby="stamphint">
+          <svg viewBox="0 0 170 170" aria-hidden="true">
+            <defs>
+              <path id="arcTop" d="M85,85 m-58,0 a58,58 0 1,1 116,0" fill="none"/>
+              <path id="arcBot" d="M85,85 m-52,0 a52,52 0 1,0 104,0" fill="none"/>
+            </defs>
+            <circle class="prog" cx="85" cy="85" r="75"/>
+            <circle class="ring" cx="85" cy="85" r="66"/>
+            <circle class="ring2" cx="85" cy="85" r="58"/>
+            <text class="arc"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">NINTH POUR</textPath></text>
+            <text class="arc"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">SMALL BATCH</textPath></text>
+            <text class="mid" x="85" y="74">ROASTED</text>
+            <text class="day" x="85" y="103" id="stampdate">00.00</text>
+          </svg>
+          <span class="vh">Hold to stamp the bag with today's roast date</span>
+        </button>
+       </div>
+        <span class="holdlabel" id="stamphint">Hold to stamp</span>
+      </div>
+      <div>
+        <span class="eyebrow rise">02 / The stamp</span>
+        <h2 class="rise">Press it. That is your date.</h2>
+        <p class="lede rise">Hold the stamp down and watch it land. Every bag we ship carries one of these, inked by hand on roast day, so the freshness is a number you can read instead of a promise you have to take.</p>
+        <ul class="facts rise" id="facts">
+          <li><span class="n">01</span><p>Roasted Monday morning, in the shop, in batches of twelve kilos.</p></li>
+          <li><span class="n">02</span><p>Stamped and packed the same afternoon, posted before the shop shuts.</p></li>
+          <li><span class="n">03</span><p>On your counter Thursday, with four clear days of rest behind it.</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S3 -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <span class="eyebrow rise">03 / How it goes</span>
+    <h2 class="rise">Three steps, then coffee.</h2>
+    <div class="steps rise">
+      <div class="step">
+        <svg class="ico" viewBox="0 0 72 72" aria-hidden="true"><path d="M24 20h24l4 34a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4Z"/><path d="M26 20l3-8h14l3 8"/><line x1="20" y1="36" x2="52" y2="36"/></svg>
+        <h3>Pick a roast</h3>
+        <p>Two coffees, one light and one dark. Take one, or take both and stop thinking about it.</p>
+        <span class="num">Step one</span>
+      </div>
+      <div class="step">
+        <svg class="ico" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="38" r="17"/><circle cx="36" cy="38" r="6"/><path d="M36 21V13"/><path d="M53 38h8"/><path d="M11 38h8"/></svg>
+        <h3>We roast Monday</h3>
+        <p>Your bag comes off the drum, gets the stamp while the ink is still wet, and goes straight in the post.</p>
+        <span class="num">Step two</span>
+      </div>
+      <div class="step">
+        <svg class="ico" viewBox="0 0 72 72" aria-hidden="true"><path d="M14 30h30v22H14z"/><path d="M44 36h9l7 9v7h-16z"/><circle cx="24" cy="55" r="4"/><circle cx="50" cy="55" r="4"/></svg>
+        <h3>It lands Thursday</h3>
+        <p>Open it Friday. That is the sweet spot for a fresh roast, and the bag will tell you so itself.</p>
+        <span class="num">Step three</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S4 -->
+<section class="sec alt" id="coffees">
+  <div class="wrap">
+    <span class="eyebrow rise">04 / What is in the bag</span>
+    <h2 class="rise">Two coffees. That is the whole range.</h2>
+    <div class="coffees rise">
+      <div class="row">
+        <h3>Ninth Light</h3>
+        <p class="notes">Tastes like red apple, brown sugar and a clean finish. If you drink it black, start here.</p>
+        <span class="date">Roast day Mon 24 Aug</span>
+      </div>
+      <div class="row">
+        <h3>Ninth Dark</h3>
+        <p class="notes">Tastes like cocoa, toasted hazelnut and a heavy body. Made for milk, and it holds up to it.</p>
+        <span class="date">Roast day Mon 24 Aug</span>
+      </div>
+      <div class="row">
+        <h3>Ninth Decaf</h3>
+        <p class="notes">Tastes like cocoa and dried fig, without the part that keeps you up. Sugarcane process, not solvents.</p>
+        <span class="date">Roast day Mon 24 Aug</span>
+      </div>
+    </div>
+    <p class="plainly rise">Yes, that is three rows under a heading that says two. Nobody counts the decaf, and we are not going to start.</p>
+    <p class="plainly rise">We write the flavours in plain words. A bag that promises jasmine and bergamot and then tastes like coffee helps nobody, and it makes people feel stupid for not finding the jasmine.</p>
+  </div>
+</section>
+
+<!-- S5 -->
+<section class="sec" id="says">
+  <div class="wrap">
+    <span class="eyebrow rise">05 / What people say</span>
+    <h2 class="saysh rise">Three people who stayed.</h2>
+    <div class="quotes">
+      <blockquote class="qbig rise">
+        <p>I stopped buying beans that arrive already tired. That is the whole review.</p>
+        <cite>Marta, Berlin</cite>
+      </blockquote>
+      <div class="rise">
+        <blockquote class="qsmall">
+          <p>Two coffees is the right number of coffees. I have opinions about shops with fourteen.</p>
+          <cite>Tomás, Lisbon</cite>
+        </blockquote>
+        <blockquote class="qsmall">
+          <p>It turned up Thursday. The bag said Monday. That was that, I was sold.</p>
+          <cite>Ida, Copenhagen</cite>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S6 -->
+<section class="sec alt" id="prices">
+  <div class="wrap">
+    <span class="eyebrow rise">06 / What it costs</span>
+    <h2 class="rise">One price, whichever bag.</h2>
+    <p class="lede rise">Every bag is 250g and €14, whether it is a regular or something that turned up this month. Postage is free anywhere in the EU. The kit costs what it costs.</p>
+
+    <div class="shelf rise">
+      <h3 class="shelfh">The regulars <span>Always here</span></h3>
+      <div class="shop">
+      <article class="prod" data-id="light" data-kind="coffee" data-unit="250g" data-name="Ninth Light" data-price="14">
+        <div class="shot">
+          <img src="assets/bag-light.webp" width="560" height="585" loading="lazy" decoding="async" alt="A bone white Ninth Pour bag standing on an oak counter in window light">
+          <div class="print print-light" aria-hidden="true">
+            <svg class="pmark" viewBox="0 0 40 48" fill="none"><circle cx="20" cy="15.5" r="9.2" stroke="currentColor" stroke-width="2.8"/><path d="M28.9 19.2C28.2 31 24.4 37.6 17.4 43.6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+            <span class="pbrand">Ninth Pour</span>
+            <span class="prule"></span>
+            <span class="pname">Light</span>
+            <span class="porigin">Ethiopia · Guji</span>
+          </div>
+        </div>
+        <div class="pinfo">
+          <h3>Ninth Light</h3>
+          <p>Red apple, brown sugar, a clean finish. The one to drink black.</p>
+          <span class="pmeta">250g · Filter roast</span>
+          <div class="buy">
+            <div class="qty">
+              <button type="button" class="qstep" data-d="-1" aria-label="One fewer Ninth Light">&minus;</button>
+              <output class="qval" aria-label="Ninth Light, how many">1</output>
+              <button type="button" class="qstep" data-d="1" aria-label="One more Ninth Light">+</button>
+            </div>
+            <button type="button" class="btn add">Add &middot; €14</button>
+          </div>
+        </div>
+      </article>
+      <article class="prod" data-id="dark" data-kind="coffee" data-unit="250g" data-name="Ninth Dark" data-price="14">
+        <div class="shot">
+          <img src="assets/bag-dark.webp" width="560" height="585" loading="lazy" decoding="async" alt="A deep brown Ninth Pour bag standing on an oak counter in window light">
+          <div class="print print-dark" aria-hidden="true">
+            <svg class="pmark" viewBox="0 0 40 48" fill="none"><circle cx="20" cy="15.5" r="9.2" stroke="currentColor" stroke-width="2.8"/><path d="M28.9 19.2C28.2 31 24.4 37.6 17.4 43.6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+            <span class="pbrand">Ninth Pour</span>
+            <span class="prule"></span>
+            <span class="pname">Dark</span>
+            <span class="porigin">Brazil · Cerrado</span>
+          </div>
+        </div>
+        <div class="pinfo">
+          <h3>Ninth Dark</h3>
+          <p>Cocoa, toasted hazelnut, a heavy body. Made for milk and it holds up to it.</p>
+          <span class="pmeta">250g · Espresso roast</span>
+          <div class="buy">
+            <div class="qty">
+              <button type="button" class="qstep" data-d="-1" aria-label="One fewer Ninth Dark">&minus;</button>
+              <output class="qval" aria-label="Ninth Dark, how many">1</output>
+              <button type="button" class="qstep" data-d="1" aria-label="One more Ninth Dark">+</button>
+            </div>
+            <button type="button" class="btn add">Add &middot; €14</button>
+          </div>
+        </div>
+      </article>
+      <article class="prod" data-id="decaf" data-kind="coffee" data-unit="250g" data-name="Ninth Decaf" data-price="14">
+        <div class="shot">
+          <img src="assets/bag-decaf.webp" width="560" height="585" loading="lazy" decoding="async" alt="A sage green Ninth Pour bag standing on an oak counter in window light">
+          <div class="print print-decaf" aria-hidden="true">
+            <svg class="pmark" viewBox="0 0 40 48" fill="none"><circle cx="20" cy="15.5" r="9.2" stroke="currentColor" stroke-width="2.8"/><path d="M28.9 19.2C28.2 31 24.4 37.6 17.4 43.6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+            <span class="pbrand">Ninth Pour</span>
+            <span class="prule"></span>
+            <span class="pname">Decaf</span>
+            <span class="porigin">Colombia · Huila</span>
+          </div>
+        </div>
+        <div class="pinfo">
+          <h3>Ninth Decaf</h3>
+          <p>Cocoa and dried fig, without the part that keeps you up. Sugarcane process.</p>
+          <span class="pmeta">250g · Decaf</span>
+          <div class="buy">
+            <div class="qty">
+              <button type="button" class="qstep" data-d="-1" aria-label="One fewer Ninth Decaf">&minus;</button>
+              <output class="qval" aria-label="Ninth Decaf, how many">1</output>
+              <button type="button" class="qstep" data-d="1" aria-label="One more Ninth Decaf">+</button>
+            </div>
+            <button type="button" class="btn add">Add &middot; €14</button>
+          </div>
+        </div>
+      </article>
+      </div>
+    </div>
+
+    <div class="shelf rise">
+      <h3 class="shelfh">On the shelf this month <span>Gone when they are gone</span></h3>
+      <div class="shop">
+      <article class="prod" data-id="kenya" data-kind="coffee" data-unit="250g" data-name="Kenya, Nyeri" data-price="14">
+        <div class="shot">
+          <img src="assets/bag-kenya.webp" width="560" height="585" loading="lazy" decoding="async" alt="A terracotta red Ninth Pour bag standing on an oak counter in window light">
+          <div class="print print-kenya" aria-hidden="true">
+            <svg class="pmark" viewBox="0 0 40 48" fill="none"><circle cx="20" cy="15.5" r="9.2" stroke="currentColor" stroke-width="2.8"/><path d="M28.9 19.2C28.2 31 24.4 37.6 17.4 43.6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+            <span class="pbrand">Ninth Pour</span>
+            <span class="prule"></span>
+            <span class="pname">Kenya</span>
+            <span class="porigin">Nyeri · Washed</span>
+          </div>
+        </div>
+        <div class="pinfo">
+          <h3>Kenya, Nyeri</h3>
+          <p>Blackcurrant and tomato leaf, and an acidity that will wake you up properly.</p>
+          <span class="pmeta">250g · Filter roast</span>
+          <div class="buy">
+            <div class="qty">
+              <button type="button" class="qstep" data-d="-1" aria-label="One fewer Kenya, Nyeri">&minus;</button>
+              <output class="qval" aria-label="Kenya, Nyeri, how many">1</output>
+              <button type="button" class="qstep" data-d="1" aria-label="One more Kenya, Nyeri">+</button>
+            </div>
+            <button type="button" class="btn add">Add &middot; €14</button>
+          </div>
+        </div>
+      </article>
+      <article class="prod" data-id="sumatra" data-kind="coffee" data-unit="250g" data-name="Sumatra, Aceh" data-price="14">
+        <div class="shot">
+          <img src="assets/bag-sumatra.webp" width="560" height="585" loading="lazy" decoding="async" alt="A slate blue Ninth Pour bag standing on an oak counter in window light">
+          <div class="print print-sumatra" aria-hidden="true">
+            <svg class="pmark" viewBox="0 0 40 48" fill="none"><circle cx="20" cy="15.5" r="9.2" stroke="currentColor" stroke-width="2.8"/><path d="M28.9 19.2C28.2 31 24.4 37.6 17.4 43.6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+            <span class="pbrand">Ninth Pour</span>
+            <span class="prule"></span>
+            <span class="pname">Sumatra</span>
+            <span class="porigin">Aceh · Wet hulled</span>
+          </div>
+        </div>
+        <div class="pinfo">
+          <h3>Sumatra, Aceh</h3>
+          <p>Cedar, dark chocolate and something faintly savoury. Not for everyone, loved by some.</p>
+          <span class="pmeta">250g · Espresso roast</span>
+          <div class="buy">
+            <div class="qty">
+              <button type="button" class="qstep" data-d="-1" aria-label="One fewer Sumatra, Aceh">&minus;</button>
+              <output class="qval" aria-label="Sumatra, Aceh, how many">1</output>
+              <button type="button" class="qstep" data-d="1" aria-label="One more Sumatra, Aceh">+</button>
+            </div>
+            <button type="button" class="btn add">Add &middot; €14</button>
+          </div>
+        </div>
+      </article>
+      <article class="prod" data-id="guatemala" data-kind="coffee" data-unit="250g" data-name="Guatemala, Huehuetenango" data-price="14">
+        <div class="shot">
+          <img src="assets/bag-guatemala.webp" width="560" height="585" loading="lazy" decoding="async" alt="A golden ochre Ninth Pour bag standing on an oak counter in window light">
+          <div class="print print-guate" aria-hidden="true">
+            <svg class="pmark" viewBox="0 0 40 48" fill="none"><circle cx="20" cy="15.5" r="9.2" stroke="currentColor" stroke-width="2.8"/><path d="M28.9 19.2C28.2 31 24.4 37.6 17.4 43.6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+            <span class="pbrand">Ninth Pour</span>
+            <span class="prule"></span>
+            <span class="pname">Guatemala</span>
+            <span class="porigin">Huehuetenango</span>
+          </div>
+        </div>
+        <div class="pinfo">
+          <h3>Guatemala, Huehuetenango</h3>
+          <p>Milk chocolate, orange peel, and the easiest cup on this page.</p>
+          <span class="pmeta">250g · Filter roast</span>
+          <div class="buy">
+            <div class="qty">
+              <button type="button" class="qstep" data-d="-1" aria-label="One fewer Guatemala, Huehuetenango">&minus;</button>
+              <output class="qval" aria-label="Guatemala, Huehuetenango, how many">1</output>
+              <button type="button" class="qstep" data-d="1" aria-label="One more Guatemala, Huehuetenango">+</button>
+            </div>
+            <button type="button" class="btn add">Add &middot; €14</button>
+          </div>
+        </div>
+      </article>
+      </div>
+    </div>
+
+    <div class="shelf rise">
+      <h3 class="shelfh">To make it with <span>Bought once, kept for years</span></h3>
+      <div class="shop">
+      <article class="prod" data-id="dripper" data-kind="kit" data-unit="ceramic" data-name="The dripper" data-price="28">
+        <div class="shot">
+          <img src="assets/kit-dripper.webp" width="560" height="585" loading="lazy" decoding="async" alt="A bone white ceramic pour over coffee dripper on an oak counter">
+          <span class="stamp stamp-dripper" aria-hidden="true">
+            <svg viewBox="0 0 40 48" fill="none"><circle cx="20" cy="15.5" r="9.2" stroke="currentColor" stroke-width="3.1"/><path d="M28.9 19.2C28.2 31 24.4 37.6 17.4 43.6" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/></svg>
+          </span>
+        </div>
+        <div class="pinfo">
+          <h3>The dripper</h3>
+          <p>A plain ceramic cone. No ridges to argue about, no plastic to stain.</p>
+          <span class="pmeta">Ceramic · One or two cups</span>
+          <div class="buy">
+            <div class="qty">
+              <button type="button" class="qstep" data-d="-1" aria-label="One fewer The dripper">&minus;</button>
+              <output class="qval" aria-label="The dripper, how many">1</output>
+              <button type="button" class="qstep" data-d="1" aria-label="One more The dripper">+</button>
+            </div>
+            <button type="button" class="btn add">Add &middot; €28</button>
+          </div>
+        </div>
+      </article>
+      <article class="prod" data-id="grinder" data-kind="kit" data-unit="hand crank" data-name="The grinder" data-price="68">
+        <div class="shot">
+          <img src="assets/kit-grinder.webp" width="560" height="585" loading="lazy" decoding="async" alt="A pale oak hand coffee grinder with a steel crank on an oak counter">
+          <span class="stamp stamp-grinder" aria-hidden="true">
+            <svg viewBox="0 0 40 48" fill="none"><circle cx="20" cy="15.5" r="9.2" stroke="currentColor" stroke-width="3.1"/><path d="M28.9 19.2C28.2 31 24.4 37.6 17.4 43.6" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/></svg>
+          </span>
+        </div>
+        <div class="pinfo">
+          <h3>The grinder</h3>
+          <p>Steel burrs in an oak body. Grinding it yourself is the one upgrade that always works.</p>
+          <span class="pmeta">Oak and steel · Hand crank</span>
+          <div class="buy">
+            <div class="qty">
+              <button type="button" class="qstep" data-d="-1" aria-label="One fewer The grinder">&minus;</button>
+              <output class="qval" aria-label="The grinder, how many">1</output>
+              <button type="button" class="qstep" data-d="1" aria-label="One more The grinder">+</button>
+            </div>
+            <button type="button" class="btn add">Add &middot; €68</button>
+          </div>
+        </div>
+      </article>
+      <article class="prod" data-id="mug" data-kind="kit" data-unit="300ml" data-name="The mug" data-price="16">
+        <div class="shot">
+          <img src="assets/kit-mug.webp" width="560" height="585" loading="lazy" decoding="async" alt="A sage green stoneware mug on an oak counter">
+          <span class="stamp stamp-mug" aria-hidden="true">
+            <svg viewBox="0 0 40 48" fill="none"><circle cx="20" cy="15.5" r="9.2" stroke="currentColor" stroke-width="3.1"/><path d="M28.9 19.2C28.2 31 24.4 37.6 17.4 43.6" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/></svg>
+          </span>
+        </div>
+        <div class="pinfo">
+          <h3>The mug</h3>
+          <p>Thick stoneware that holds the heat. Three hundred millilitres, which is a real cup.</p>
+          <span class="pmeta">Stoneware · 300ml</span>
+          <div class="buy">
+            <div class="qty">
+              <button type="button" class="qstep" data-d="-1" aria-label="One fewer The mug">&minus;</button>
+              <output class="qval" aria-label="The mug, how many">1</output>
+              <button type="button" class="qstep" data-d="1" aria-label="One more The mug">+</button>
+            </div>
+            <button type="button" class="btn add">Add &middot; €16</button>
+          </div>
+        </div>
+      </article>
+      </div>
+    </div>
+
+    <p class="post rise">Prefer not to think about it? A bag every two weeks, or every four. Skip a delivery, swap the roast, or stop the whole thing from one page.</p>
+  </div>
+</section>
+
+<!-- S7 -->
+<section class="sec" id="questions">
+  <div class="wrap">
+    <span class="eyebrow rise">07 / Questions</span>
+    <h2 class="rise">The things people actually ask.</h2>
+    <div class="faq rise" id="faq">
+      <div class="qa"><button type="button" aria-expanded="false">What if I end up with too much coffee?</button>
+        <div class="ans"><p>Then slow it down. Every two weeks suits most people who drink a cup or two a day. Every four weeks suits everybody else. Change it or skip a delivery any time. Bags piling up in your cupboard means we got the rhythm wrong, not you.</p></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">What if I do not like it?</button>
+        <div class="ans"><p>Tell us and we will send the other roast, free. If neither one is for you, we stop the subscription and refund the bag you did not enjoy. We would rather lose the sale than have you drinking coffee you are not enjoying out of politeness.</p></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">Is it really better than supermarket beans?</button>
+        <div class="ans"><p>It is fresher, and freshness is the part you can taste with no training at all. Supermarket bags usually carry a best before date a year out and no roast date anywhere. Ours carries the roast date and very little else, because that is the number that changes how the coffee tastes.</p></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">Do I need a grinder?</button>
+        <div class="ans"><p>It helps, but no. Tell us how you brew and we will grind it for you on roast day. Whole beans keep their flavour longer, so we will nudge you towards a grinder eventually, kindly, and only once.</p></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">Can I pause it?</button>
+        <div class="ans"><p>Yes, from your account page, in one click, for as long as you like. Going away for a month is a normal thing to do.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- S8 -->
+<section class="sec cta" id="start">
+  <div class="ctaimg" aria-hidden="true"></div>
+  <div class="ctascrim" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow rise" style="justify-content:center">08 / Start</span>
+    <h2 class="rise">Get the next roast.</h2>
+    <p class="lede rise">Put your email in and the first bag goes out on the next roast day, with the date stamped on the front.</p>
+    <form id="signup" class="rise" novalidate>
+      <label for="email">Your email address</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+      <button type="submit" class="btn">Start with a bag</button>
+    </form>
+    <p class="thanks" id="thanks" role="status">You are on the list. The next roast is Monday, and your bag goes out the same afternoon.</p>
+    <p class="formnote rise" id="formnote">One email when your coffee ships. Nothing else, ever.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fnote"><svg class="fmark" viewBox="0 0 40 48" fill="none" aria-hidden="true"><circle cx="20" cy="15.5" r="9.2" stroke="currentColor" stroke-width="2.8"/><path d="M28.9 19.2C28.2 31 24.4 37.6 17.4 43.6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>Ninth Pour is a made up coffee brand, built to show what a scroll driven website can look like. The photographs were generated with AI, the quotes are invented, and there is no coffee to buy.</p>
+    <div class="flinks">
+      <a href="#date">The date</a><a href="#how">How it works</a><a href="#coffees">Coffees</a><a href="#prices">The shop</a><a href="#says">What people say</a><a href="#questions">Questions</a><a href="#start">Start with a bag</a>
+    </div>
+    <p class="fsmall">Built as a demonstration. The basket works, the checkout stops at a notice on purpose: nothing is charged, no card details are ever asked for, and no email is stored.</p>
+  </div>
+</footer>
+
+<!-- Classic scripts, in order, not modules: type="module" is blocked by CORS
+     on file://, and this page has to open by double-clicking it. Each file is
+     its own closure; util.js puts the shared handful on window.NP. -->
+<script src="js/util.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/reveal.js"></script>
+<script src="js/atmosphere.js"></script>
+<script src="js/stamp.js"></script>
+<script src="js/faq.js"></script>
+<script src="js/signup.js"></script>
+<script src="js/pourline.js"></script>
+<script src="js/runtime.js"></script>
+
+<!-- The shop. shop-state.js holds the basket and the elements; the four after
+     it are the behaviour and read it back off NP.shop. -->
+<script src="js/shop-state.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/basket.js"></script>
+<script src="js/products.js"></script>
+<script src="js/account.js"></script>
+</body>
+</html>

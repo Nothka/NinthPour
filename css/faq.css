@@ -1,0 +1,18 @@
+/* Ninth Pour - faq.css
+   S7 - the questions */
+
+/* S7 faq */
+.faq{margin-top:46px;border-top:1px solid var(--line)}
+.qa{border-bottom:1px solid var(--line)}
+.qa button{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;
+  padding:26px 44px 26px 0;position:relative;display:block;
+  font-family:var(--display);font-size:clamp(18px,1.9vw,24px);font-weight:600;letter-spacing:-.012em;
+  transition:color .35s var(--ease)}
+.qa button:hover{color:var(--accent)}
+.qa button::after{content:"";position:absolute;right:6px;top:50%;width:13px;height:13px;
+  border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;
+  transform:translateY(-70%) rotate(45deg);transition:transform .45s var(--ease)}
+.qa.open button::after{transform:translateY(-30%) rotate(225deg)}
+.qa .ans{max-height:0;overflow:hidden;transition:max-height .55s var(--ease),opacity .45s var(--ease);opacity:0}
+.qa.open .ans{opacity:1}
+.qa .ans p{padding:0 8ch 28px 0;color:var(--text-2);max-width:66ch}

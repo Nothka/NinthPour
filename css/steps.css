@@ -1,0 +1,19 @@
+/* Ninth Pour - steps.css
+   S3 - the three steps */
+
+/* S3 steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3vw,44px);margin-top:56px;
+  position:relative}
+.steps::before{content:"";position:absolute;top:44px;left:8%;right:8%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--line-strong),var(--line-strong),transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform 1.5s var(--ease) .25s}
+.in .steps::before{transform:scaleX(1)}
+.step{position:relative;padding-top:0}
+.step .ico{width:88px;height:88px;color:var(--accent);background:var(--canvas);
+  border-radius:50%;padding:8px;position:relative;z-index:1}
+.step .ico path,.step .ico circle,.step .ico rect,.step .ico line{fill:none;stroke:currentColor;
+  stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.step h3{margin-top:24px;font-size:clamp(21px,2.1vw,27px)}
+.step p{margin-top:12px;color:var(--text-2);max-width:32ch}
+.step .num{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--accent-dim);
+  display:block;margin-top:16px}

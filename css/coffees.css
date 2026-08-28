@@ -1,0 +1,14 @@
+/* Ninth Pour - coffees.css
+   S4 - the coffee list */
+
+/* S4 coffees */
+.coffees{margin-top:52px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr) auto;gap:clamp(16px,3vw,44px);
+  align-items:baseline;padding:30px 0;border-bottom:1px solid var(--line);
+  transition:background .5s var(--ease),padding-left .5s var(--ease)}
+.row:hover{background:rgba(169,192,137,.045);padding-left:14px}
+.row h3{font-size:clamp(23px,2.4vw,32px)}
+.row .notes{color:var(--text-2);max-width:52ch}
+.row .date{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--accent);
+  white-space:nowrap;border:1px solid var(--accent-dim);border-radius:999px;padding:7px 14px}
+.plainly{margin-top:34px;color:var(--text-2);max-width:62ch;font-size:15.5px}

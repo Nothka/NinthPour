@@ -1,0 +1,33 @@
+/* Ninth Pour - atmosphere.css
+   The three fixed layers behind the page: wash, grain, motes */
+
+/* ============ fixed environment ============ */
+.env{position:fixed;inset:0;z-index:0;pointer-events:none;will-change:transform;contain:layout paint style;
+  background:
+    radial-gradient(120% 80% at 12% 8%, rgba(169,192,137,.055) 0%, rgba(169,192,137,0) 55%),
+    radial-gradient(100% 70% at 88% 92%, rgba(196,124,64,.06) 0%, rgba(196,124,64,0) 60%),
+    var(--canvas);
+  animation:envdrift 78s var(--ease-soft) -12s infinite alternate}
+@keyframes envdrift{from{transform:translate3d(-1.2%,-.8%,0) scale(1.03)}to{transform:translate3d(1.2%,.9%,0) scale(1.06)}}
+/* no blend mode: overlay on a full-viewport fixed layer makes the compositor
+   re-read the backdrop every frame, which is most of what made scrolling stutter.
+   At five percent over a page this dark, normal and overlay look the same. */
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.055;contain:layout paint style;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.motes{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;contain:layout paint style}
+/* main is opaque and sits above all three, so past the hero they are invisible
+   and were still being composited for the whole length of the page */
+body.noatmos .env,body.noatmos .grain,body.noatmos .motes{display:none}
+/* the drift and the motes are imperceptible while the page is actually moving,
+   so they hold still during a scroll and pick up again when it stops */
+body.scrolling .env,body.scrolling .mote{animation-play-state:paused}
+/* the softness comes from the gradient, not a per-mote blur filter: fourteen
+   animated filters were fourteen things to re-rasterise on every frame */
+.mote{position:absolute;width:4px;height:4px;border-radius:50%;
+  background:radial-gradient(circle,rgba(242,233,222,.62) 0%,rgba(242,233,222,.34) 45%,rgba(242,233,222,0) 72%);
+  will-change:transform,opacity;animation:rise linear infinite}
+@keyframes rise{
+  0%{transform:translate3d(0,110vh,0) scale(.6);opacity:0}
+  12%{opacity:.5}
+  88%{opacity:.28}
+  100%{transform:translate3d(26px,-12vh,0) scale(1);opacity:0}}

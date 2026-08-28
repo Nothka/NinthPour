@@ -1,0 +1,31 @@
+/* Ninth Pour - sections.css
+   Section shell, entrance choreography, S1 */
+
+/* ============ sections ============ */
+main{position:relative;z-index:4;background:var(--canvas)}
+.sec{position:relative;padding:clamp(84px,11vh,148px) var(--pad)}
+.sec.alt{background:var(--canvas-2)}
+.wrap{max-width:1180px;margin:0 auto;position:relative}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.eyebrow::after{content:"";height:1px;flex:1;max-width:120px;background:linear-gradient(90deg,var(--accent-muted),transparent)}
+h2{font-size:clamp(30px,4.2vw,56px);letter-spacing:-.022em}
+.lede{margin-top:22px;font-size:clamp(16px,1.18vw,19px);color:var(--text-2);line-height:1.7}
+
+/* entrance choreography */
+.rise{opacity:0;transform:translateY(22px);
+  transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.in .rise,.rise.in{opacity:1;transform:none}
+.in .rise:nth-child(2){transition-delay:.09s}
+.in .rise:nth-child(3){transition-delay:.18s}
+.in .rise:nth-child(4){transition-delay:.27s}
+.in.done .rise:nth-child(2),.in.done .rise:nth-child(3),.in.done .rise:nth-child(4){transition-delay:0s !important}
+
+/* S1 promise */
+.promise{text-align:center;max-width:min(780px,94%);margin:0 auto}
+.promise h2{font-size:clamp(32px,5.6vw,68px);max-width:17ch;margin:0 auto}
+.promise .lede{max-width:56ch;margin-left:auto;margin-right:auto;text-align:left}
+.drawrule{display:block;margin:0 auto 34px;width:2px;height:74px;overflow:visible}
+.drawrule line{stroke:var(--accent-muted);stroke-width:2;stroke-linecap:round;
+  stroke-dasharray:74;stroke-dashoffset:74;transition:stroke-dashoffset 1.3s var(--ease) .1s}
+.in .drawrule line{stroke-dashoffset:0}

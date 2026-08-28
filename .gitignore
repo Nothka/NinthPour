@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# editors
+.vscode/
+.idea/
+*.swp
+
+# the 10k-websites skill this was built with: Anthropic's documentation, not part
+# of this project
+SKILL.md
+references/
+
+# raw footage the hero film was cut from — 5MB, and assets/hero-scrub.mp4 is the
+# only version the page needs
+review/
+
+# working files
+*.log
+node_modules/
