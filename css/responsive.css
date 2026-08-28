@@ -25,11 +25,28 @@
 @media (max-width:640px){
   .qa .ans p{padding-right:0}
 }
+@media (max-width:340px){
+  .buy{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .buy .qty{justify-self:start}
+  .buy .add{width:100%;min-width:0}
+}
+
+/* Coarse pointers need a real finger-sized hit area, including controls that
+   are visually compact on desktop. */
+@media (pointer:coarse){
+  .brand{min-height:44px}
+  .qty button,.bline .bqty button{width:44px;height:44px}
+  .bpclose{width:44px;height:44px;margin:-10px -10px 0 0}
+  .bline .brm{min-width:44px;min-height:44px}
+  .flinks{row-gap:2px}
+  .flinks a{display:inline-flex;align-items:center;min-height:44px}
+}
 
 /* ============ reduced motion ============ */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important;transition-delay:0s !important}
-  .rise{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+  .reveal-active .rise,.rise{opacity:1;transform:none}
   .drawrule line{stroke-dashoffset:0}
   .steps::before{transform:scaleX(1)}
   .facts li{opacity:1;transform:none}

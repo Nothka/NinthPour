@@ -12,10 +12,12 @@ main{position:relative;z-index:4;background:var(--canvas)}
 h2{font-size:clamp(30px,4.2vw,56px);letter-spacing:-.022em}
 .lede{margin-top:22px;font-size:clamp(16px,1.18vw,19px);color:var(--text-2);line-height:1.7}
 
-/* entrance choreography */
-.rise{opacity:0;transform:translateY(22px);
+/* entrance choreography. Content is readable by default; reveal.js opts into
+   the hidden starting pose only after it knows the observer is available. */
+.rise{opacity:1;transform:none;
   transition:opacity .85s var(--ease),transform .85s var(--ease)}
-.in .rise,.rise.in{opacity:1;transform:none}
+.reveal-active .rise{opacity:0;transform:translateY(22px)}
+.reveal-active .in .rise,.reveal-active .rise.in{opacity:1;transform:none}
 .in .rise:nth-child(2){transition-delay:.09s}
 .in .rise:nth-child(3){transition-delay:.18s}
 .in .rise:nth-child(4){transition-delay:.27s}

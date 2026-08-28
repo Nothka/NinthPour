@@ -2,6 +2,7 @@
    The basket drawer and the account drawer */
 
 /* ---- the basket panel ---- */
+body.panel-open{overflow:hidden}
 .bscrim{position:fixed;inset:0;z-index:59;background:rgba(9,7,6,.5);
   opacity:0;transition:opacity .35s var(--ease)}
 .bscrim.open{opacity:1}
@@ -9,6 +10,7 @@
    the panel outranks the nav in z-order, so it must not sit on top of it */
 .bpanel{position:fixed;z-index:61;top:88px;right:var(--pad);width:min(392px,calc(100vw - var(--pad)*2));
   max-height:calc(100vh - 108px);overflow:auto;-webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
   background:var(--panel);border:1px solid var(--line-interactive);border-radius:18px;
   padding:22px 22px 20px;box-shadow:0 26px 70px rgba(0,0,0,.6);
   opacity:0;transform:translateY(-10px) scale(.985);transform-origin:top right;
@@ -41,7 +43,7 @@
 .afield{display:grid;gap:7px}
 .afield label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;
   text-transform:uppercase;color:var(--text-2)}
-.afield input{width:100%;padding:12px 14px;border-radius:11px;font-size:15px;
+.afield input{width:100%;padding:12px 14px;border-radius:11px;font-size:16px;
   background:var(--canvas-2);border:1px solid var(--line-interactive);color:var(--text);
   font-family:var(--body);transition:border-color .3s var(--ease)}
 .afield input::placeholder{color:var(--text-3)}
@@ -52,6 +54,7 @@
 
 @media (max-width:520px){
   .bpanel{top:auto;bottom:0;right:0;left:0;width:auto;max-height:82vh;
+    max-height:82dvh;
     border-radius:20px 20px 0 0;border-bottom:0;transform-origin:bottom center;
     transform:translateY(16px);
     padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}

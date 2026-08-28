@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:SOFT,WONK,opsz,wght@50,1,9..144,400..700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Fraunces:SOFT,WONK,opsz,wght@50,1,9..144,400..700&amp;family=Karla:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <!-- One file per part of the page. Order is the cascade: base first,
      responsive.css last, because that is where the static-hero gates and
      reduced motion live and they have to be able to overrule everything. -->
@@ -106,9 +106,9 @@
     <button type="button" class="bpclose" id="apclose" aria-label="Close your account">&times;</button>
   </div>
 
-  <div class="atabs" role="tablist" aria-label="Sign in or create an account">
-    <button type="button" class="atab on" id="tab-in" role="tab" aria-selected="true">Sign in</button>
-    <button type="button" class="atab"    id="tab-up" role="tab" aria-selected="false">Create account</button>
+  <div class="atabs" role="group" aria-label="Sign in or create an account">
+    <button type="button" class="atab on" id="tab-in" aria-pressed="true">Sign in</button>
+    <button type="button" class="atab"    id="tab-up" aria-pressed="false">Create account</button>
   </div>
 
   <form class="aform" id="accountform" novalidate>
@@ -127,7 +127,7 @@
 
   <p class="anote">We do not do passwords. You put your email in, we send you a link, and that is the whole login. Nobody has ever thanked a coffee roaster for a password rule.</p>
 
-  <div class="demo" id="ademo" role="status">
+  <div class="demo" id="ademo" role="status" tabindex="-1">
     <h4>Nothing was sent</h4>
     <p id="ademotext"></p>
     <p class="dsmall">Ninth Pour is an invented brand and this page is a portfolio piece. There are no accounts, no link goes out, and what you typed never leaves your browser.</p>
@@ -234,7 +234,7 @@
           <span class="vh">Hold to stamp the bag with today's roast date</span>
         </button>
        </div>
-        <span class="holdlabel" id="stamphint">Hold to stamp</span>
+        <span class="holdlabel" id="stamphint" role="status" aria-live="polite" tabindex="-1">Hold to stamp</span>
       </div>
       <div>
         <span class="eyebrow rise">02 / The stamp</span>
@@ -577,15 +577,15 @@
     <span class="eyebrow rise">07 / Questions</span>
     <h2 class="rise">The things people actually ask.</h2>
     <div class="faq rise" id="faq">
-      <div class="qa"><button type="button" aria-expanded="false">What if I end up with too much coffee?</button>
+      <div class="qa"><button type="button">What if I end up with too much coffee?</button>
         <div class="ans"><p>Then slow it down. Every two weeks suits most people who drink a cup or two a day. Every four weeks suits everybody else. Change it or skip a delivery any time. Bags piling up in your cupboard means we got the rhythm wrong, not you.</p></div></div>
-      <div class="qa"><button type="button" aria-expanded="false">What if I do not like it?</button>
+      <div class="qa"><button type="button">What if I do not like it?</button>
         <div class="ans"><p>Tell us and we will send the other roast, free. If neither one is for you, we stop the subscription and refund the bag you did not enjoy. We would rather lose the sale than have you drinking coffee you are not enjoying out of politeness.</p></div></div>
-      <div class="qa"><button type="button" aria-expanded="false">Is it really better than supermarket beans?</button>
+      <div class="qa"><button type="button">Is it really better than supermarket beans?</button>
         <div class="ans"><p>It is fresher, and freshness is the part you can taste with no training at all. Supermarket bags usually carry a best before date a year out and no roast date anywhere. Ours carries the roast date and very little else, because that is the number that changes how the coffee tastes.</p></div></div>
-      <div class="qa"><button type="button" aria-expanded="false">Do I need a grinder?</button>
+      <div class="qa"><button type="button">Do I need a grinder?</button>
         <div class="ans"><p>It helps, but no. Tell us how you brew and we will grind it for you on roast day. Whole beans keep their flavour longer, so we will nudge you towards a grinder eventually, kindly, and only once.</p></div></div>
-      <div class="qa"><button type="button" aria-expanded="false">Can I pause it?</button>
+      <div class="qa"><button type="button">Can I pause it?</button>
         <div class="ans"><p>Yes, from your account page, in one click, for as long as you like. Going away for a month is a normal thing to do.</p></div></div>
     </div>
   </div>
@@ -601,10 +601,12 @@
     <p class="lede rise">Put your email in and the first bag goes out on the next roast day, with the date stamped on the front.</p>
     <form id="signup" class="rise" novalidate>
       <label for="email">Your email address</label>
-      <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+      <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email"
+             aria-describedby="signuperr formnote" aria-invalid="false" required>
       <button type="submit" class="btn">Start with a bag</button>
+      <p class="formerr" id="signuperr" role="alert" hidden>Enter a complete email address, such as you@example.com.</p>
     </form>
-    <p class="thanks" id="thanks" role="status">You are on the list. The next roast is Monday, and your bag goes out the same afternoon.</p>
+    <p class="thanks" id="thanks" role="status" tabindex="-1" hidden>You are on the list. The next roast is Monday, and your bag goes out the same afternoon.</p>
     <p class="formnote rise" id="formnote">One email when your coffee ships. Nothing else, ever.</p>
   </div>
 </section>

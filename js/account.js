@@ -24,8 +24,8 @@ function setMode(m){
   var up = (m === 'up');
   tabIn.classList.toggle('on', !up);
   tabUp.classList.toggle('on',  up);
-  tabIn.setAttribute('aria-selected', String(!up));
-  tabUp.setAttribute('aria-selected', String(up));
+  tabIn.setAttribute('aria-pressed', String(!up));
+  tabUp.setAttribute('aria-pressed', String(up));
   nameField.hidden = !up;
   accSubmit.textContent = up ? 'Create my account' : 'Send me a link';
   accErr.hidden = true;
@@ -50,7 +50,9 @@ accForm.addEventListener('submit', function(e){
       + (who ? ' in the name of ' + who : '') + ' and emailed a link to finish it.'
     : 'A real shop would have emailed a sign in link to ' + email + ' by now.';
   accDemo.classList.add('show');
+  if(document.activeElement && accPanel.contains(document.activeElement)) document.activeElement.blur();
   accPanel.scrollTop = accPanel.scrollHeight;
+  accDemo.focus({preventScroll:true});
   live.textContent = 'This is a demo. Nothing was sent.';
 });
 

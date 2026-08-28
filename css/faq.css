@@ -13,6 +13,7 @@
   border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;
   transform:translateY(-70%) rotate(45deg);transition:transform .45s var(--ease)}
 .qa.open button::after{transform:translateY(-30%) rotate(225deg)}
-.qa .ans{max-height:0;overflow:hidden;transition:max-height .55s var(--ease),opacity .45s var(--ease);opacity:0}
-.qa.open .ans{opacity:1}
+.qa .ans{opacity:1}
+.faq-active .qa .ans{max-height:0;overflow:hidden;transition:max-height .55s var(--ease),opacity .45s var(--ease);opacity:0}
+.faq-active .qa.open .ans{opacity:1}
 .qa .ans p{padding:0 8ch 28px 0;color:var(--text-2);max-width:66ch}

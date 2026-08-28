@@ -23,7 +23,13 @@ function disclosure(btn, panel, onOpen){
     panels.forEach(function(p){ if(p !== d) p.close(false); });
     d.isOpen = true;
     panel.hidden = false;
-    if(narrow.matches) scrim.hidden = false;
+    if(narrow.matches){
+      scrim.hidden = false;
+      document.body.classList.add('panel-open');
+      panel.setAttribute('aria-modal','true');
+    } else {
+      panel.removeAttribute('aria-modal');
+    }
     /* one frame laid out but not yet .open, so the transition has somewhere to run from */
     requestAnimationFrame(function(){ panel.classList.add('open'); scrim.classList.add('open'); });
     btn.setAttribute('aria-expanded','true');
@@ -33,8 +39,12 @@ function disclosure(btn, panel, onOpen){
     if(!d.isOpen) return;
     d.isOpen = false;
     panel.classList.remove('open');
+    panel.removeAttribute('aria-modal');
     btn.setAttribute('aria-expanded','false');
-    if(!panels.some(function(p){ return p.isOpen; })) scrim.classList.remove('open');
+    if(!panels.some(function(p){ return p.isOpen; })){
+      scrim.classList.remove('open');
+      document.body.classList.remove('panel-open');
+    }
     var settle = function(){
       if(!d.isOpen){ panel.hidden = true; }
       if(!panels.some(function(p){ return p.isOpen; })) scrim.hidden = true;
@@ -50,12 +60,52 @@ function disclosure(btn, panel, onOpen){
 var basket  = disclosure(openBtn, panel, function(){ closeBtn.focus(); });
 var account = disclosure(accBtn, accPanel, function(){ accClose.focus(); });
 
+/* Keep the same open drawer usable if a phone rotates or a window crosses the
+   bottom-sheet breakpoint while it is open. */
+function syncPanelMode(){
+  var current=panels.filter(function(p){ return p.isOpen; })[0];
+  var modal=!!current&&narrow.matches;
+  document.body.classList.toggle('panel-open',modal);
+  panels.forEach(function(p){
+    if(modal&&p===current) p.panel.setAttribute('aria-modal','true');
+    else p.panel.removeAttribute('aria-modal');
+  });
+  if(modal){
+    scrim.hidden=false;
+    requestAnimationFrame(function(){ if(current.isOpen) scrim.classList.add('open'); });
+  } else {
+    scrim.classList.remove('open');
+    scrim.hidden=true;
+  }
+}
+if(narrow.addEventListener) narrow.addEventListener('change',syncPanelMode);
+else narrow.addListener(syncPanelMode);
+
 closeBtn.addEventListener('click', function(){ basket.close(); });
 accClose.addEventListener('click', function(){ account.close(); });
-scrim.addEventListener('click', function(){ panels.forEach(function(p){ p.close(false); }); });
+scrim.addEventListener('click', function(){ panels.forEach(function(p){ p.close(); }); });
 goShop.addEventListener('click', function(){ basket.close(false); });
 document.addEventListener('keydown', function(e){
-  if(e.key === 'Escape' || e.key === 'Esc') panels.forEach(function(p){ if(p.isOpen) p.close(); });
+  if(e.key === 'Escape' || e.key === 'Esc'){
+    panels.forEach(function(p){ if(p.isOpen) p.close(); });
+    return;
+  }
+  if(e.key !== 'Tab' || !narrow.matches) return;
+  var current = panels.filter(function(p){ return p.isOpen; })[0];
+  if(!current) return;
+  var focusable = Array.prototype.filter.call(
+    current.panel.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])'),
+    function(el){ return el.offsetWidth > 0 || el.offsetHeight > 0; }
+  );
+  if(!focusable.length){ e.preventDefault(); current.panel.focus(); return; }
+  var first = focusable[0], last = focusable[focusable.length - 1];
+  if(!current.panel.contains(document.activeElement)){
+    e.preventDefault(); (e.shiftKey ? last : first).focus();
+  } else if(e.shiftKey && document.activeElement === first){
+    e.preventDefault(); last.focus();
+  } else if(!e.shiftKey && document.activeElement === last){
+    e.preventDefault(); first.focus();
+  }
 });
 /* a click anywhere else puts them away, but never on their own buttons, or they
    would close on mousedown and reopen on click */

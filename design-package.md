@@ -295,3 +295,41 @@ also works from `file://`.
 
 `navcheck.py` was deleted: it asserted on `.navcta`, which stopped existing when
 the nav became two icons.
+
+---
+
+## Change log — mobile shop and interaction pass (28 Aug)
+
+The phone layout looked as though it had no products. The cards were present and
+correctly stacked, but their parent shelves stayed at `opacity:0`: the reveal
+observer required 16% of the whole section to be visible, while the nine-card
+mobile shop is more than 6,000px tall. A 390×844 viewport can expose only about
+13% of it, so that threshold was unreachable.
+
+The reveal now fires when a section enters the useful viewport, independent of
+its height. Reveal and FAQ content also defaults to visible and only adopts its
+hidden starting state after the matching script opts in, so a missing or blocked
+script no longer erases content.
+
+The same pass fixed the mobile interaction problems found around the shop:
+
+- product, basket, remove and drawer-close controls are at least 44×44 on coarse
+  pointers; the buy row stacks cleanly at 340px and below;
+- selected quantity now updates the Add button's total and accessible name;
+  repeated fast taps restart one feedback timer instead of leaving `Added` stuck;
+- phone drawers lock background scrolling, contain focus, identify themselves as
+  modal, follow a phone rotation across the bottom-sheet breakpoint, and use
+  dynamic viewport height;
+- account fields are 16px to prevent iOS focus zoom; signup errors are visible and
+  announced, and success receives focus;
+- FAQ answers leave the accessibility tree while collapsed, resize after rotation,
+  and expose their button/answer relationship; stamp completion no longer hides a
+  focused control;
+- reduced motion now also disables smooth anchor scrolling.
+
+Verified in headless Chrome at 390×844 and 320×568: all nine cards are visible,
+there is zero horizontal overflow, product and basket interactions complete,
+every tested touch target is 44px, drawer focus wraps and restores, rotation
+switches drawer mode correctly, signup and FAQ controls expose the expected
+live, invalid and expanded states,
+and both reduced-motion and JavaScript-disabled fallbacks keep the content visible.

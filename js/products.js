@@ -21,27 +21,45 @@ Array.prototype.forEach.call(document.querySelectorAll('.prod'), function(prod){
   var val   = prod.querySelector('.qval');
   var add   = prod.querySelector('.add');
   var q = 1;
+  var addedTimer = null, showingAdded = false;
+
+  function updateAdd(){
+    var total = EUR(price * q);
+    add.setAttribute('aria-label','Add ' + q + ' × ' + name + ' to basket, ' + total);
+    if(!showingAdded) add.textContent = 'Add · ' + total;
+  }
+  updateAdd();
 
   Array.prototype.forEach.call(prod.querySelectorAll('.qstep'), function(b){
     b.addEventListener('click', function(){
       q = Math.min(12, Math.max(1, q + parseInt(b.getAttribute('data-d'), 10)));
       val.textContent = q;
+      updateAdd();
     });
   });
 
   add.addEventListener('click', function(){
     if(!cart[id]) cart[id] = { name:name, price:price, qty:0, kind:kind, unit:unit };
+    var before = cart[id].qty;
     cart[id].qty = Math.min(24, cart[id].qty + q);
+    var addedQty = cart[id].qty - before;
     render();
     bumpBadge();
-    live.textContent = 'Added ' + q + ' × ' + name + '. Basket: '
+    live.textContent = (addedQty ? 'Added ' + addedQty + ' × ' + name : name + ' is already at the limit') + '. Basket: '
       + phrase(bags()) + ', ' + EUR(money()) + '.';
     /* say so on the button too, so the eye does not have to travel to the nav
-       to learn that the click landed */
-    var was = add.textContent;
+       to learn that the click landed. One restarted timer avoids a rapid second
+       tap capturing "Added" as the label to restore. */
+    showingAdded = true;
+    clearTimeout(addedTimer);
     prod.classList.add('added');
-    add.textContent = 'Added';
-    setTimeout(function(){ add.textContent = was; prod.classList.remove('added'); }, 1100);
+    add.textContent = addedQty ? 'Added' : 'Limit reached';
+    add.setAttribute('aria-label', addedQty ? addedQty + ' × ' + name + ' added to basket' : name + ' is already at the basket limit');
+    addedTimer = setTimeout(function(){
+      showingAdded = false;
+      prod.classList.remove('added');
+      updateAdd();
+    }, 1100);
   });
 });
 

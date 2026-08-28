@@ -34,6 +34,7 @@ var reduce = NP.reduce, clamp = NP.clamp;
     var lift=function(){
       btn.classList.remove('landed');
       btn.classList.add('lifted');
+      if(document.activeElement===btn) hint.focus({preventScroll:true});
       btn.setAttribute('tabindex','-1');
       btn.setAttribute('aria-hidden','true');
     };
