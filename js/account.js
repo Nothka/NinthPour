@@ -11,7 +11,7 @@ var
     accForm = E.accForm, accName = E.accName, accEmail = E.accEmail,
     nameField = E.nameField, accErr = E.accErr, accSubmit = E.accSubmit,
     accDemo = E.accDemo, accDemoT = E.accDemoT, tabIn = E.tabIn, tabUp = E.tabUp;
-var account = S.account, render = S.render;
+var account = S.account;
 
 /* ---------- the account panel ----------
    Passwordless on purpose. There is no password field anywhere on this page:
@@ -55,8 +55,5 @@ accForm.addEventListener('submit', function(e){
   accDemo.focus({preventScroll:true});
   live.textContent = 'This is a demo. Nothing was sent.';
 });
-
-render();
-
 
 })(window.NP);

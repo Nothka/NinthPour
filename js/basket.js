@@ -6,6 +6,7 @@
 "use strict";
 var S = NP.shop; if (!S) return;
 var cart = S.cart, EUR = S.EUR, bags = S.bags, money = S.money, phrase = S.phrase;
+var saveCart = S.saveCart;
 var reduce = NP.reduce;
 var E = S.el;
 var
@@ -19,10 +20,12 @@ var basket = S.basket;
 function keepFocus(id, role){
   var li = lines.querySelector('li[data-id="' + id + '"]');
   var b  = li && li.querySelector('button[data-role="' + role + '"]');
+  if(b&&b.disabled) b=li.querySelector('button[data-role="minus"]');
   (b || closeBtn).focus();
 }
 
 function render(){
+  saveCart();
   var n = bags(), t = money();
   lines.textContent = '';
   Object.keys(cart).forEach(function(id){
@@ -31,8 +34,11 @@ function render(){
     li.className = 'bline';
     li.setAttribute('data-id', id);
 
-    var name = document.createElement('span');
+    var name = document.createElement('a');
     name.className = 'bn';
+    name.href = 'shop.html#product/' + encodeURIComponent(id);
+    name.setAttribute('data-product-route',id);
+    name.setAttribute('data-transition','');
     name.appendChild(document.createTextNode(it.name));
     var sm = document.createElement('small');
     sm.appendChild(document.createTextNode(EUR(it.price) + ' each · ' + it.unit));
@@ -44,6 +50,8 @@ function render(){
 
     var q = document.createElement('div');
     q.className = 'qty bqty';
+    q.setAttribute('role','group');
+    q.setAttribute('aria-label','Quantity for ' + it.name);
     var minus = document.createElement('button');
     minus.type = 'button';
     minus.setAttribute('data-role','minus');
@@ -51,21 +59,29 @@ function render(){
     minus.appendChild(document.createTextNode('−'));
     var val = document.createElement('output');
     val.className = 'qval';
-    val.setAttribute('aria-label', it.name + ', bags');
+    val.setAttribute('aria-label', it.name + ', quantity');
+    val.setAttribute('aria-live','polite');
     val.appendChild(document.createTextNode(it.qty));
     var plus = document.createElement('button');
     plus.type = 'button';
     plus.setAttribute('data-role','plus');
     plus.setAttribute('aria-label','One more ' + it.name);
+    plus.disabled = it.qty >= 24;
     plus.appendChild(document.createTextNode('+'));
     minus.addEventListener('click', function(){
       it.qty -= 1;
       if(it.qty < 1) delete cart[id];
+      var remaining=it.qty;
       render(); keepFocus(id,'minus');
+      live.textContent=remaining>0
+        ?it.name+' quantity '+remaining+'. Basket: '+phrase(bags())+', '+EUR(money())+'.'
+        :it.name+' taken out. Basket: '+phrase(bags())+'.';
     });
     plus.addEventListener('click', function(){
       it.qty = Math.min(24, it.qty + 1);
+      var updated=it.qty;
       render(); keepFocus(id,'plus');
+      live.textContent=it.name+' quantity '+updated+'. Basket: '+phrase(bags())+', '+EUR(money())+'.';
     });
     q.appendChild(minus); q.appendChild(val); q.appendChild(plus);
 
@@ -112,5 +128,6 @@ function bumpBadge(){
 /* handed to the files after this one */
 S.render = render;
 S.bumpBadge = bumpBadge;
+render();
 
 })(window.NP);

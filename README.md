@@ -1,10 +1,11 @@
 # Ninth Pour
 
-A single-page, scroll-driven site for a coffee roaster. The hero is a film that
-you scrub by scrolling — the page is pinned, scroll position drives the video's
-`currentTime`, and four caption bands come and go against it. Below that: the
-roast-date stamp you press and hold, a nine-product shelf with a working basket,
-and a checkout that stops at a notice.
+A two-page, scroll-driven site for a coffee roaster. The home-page hero is a film
+that you scrub by scrolling — the page is pinned, scroll position drives the
+video's `currentTime`, and four caption bands come and go against it. Below that:
+the roast-date stamp you press and hold and a nine-product shelf. `shop.html`
+adds a filterable catalog, deep-linked product details and the same working
+basket. Checkout stops at a notice.
 
 **Ninth Pour is an invented brand.** There is no company, no coffee and no order
 system. This is a portfolio piece, and the page says so in the places where a
@@ -12,8 +13,11 @@ real shop would take your money.
 
 ## Running it
 
-There is no build step and no dependencies. Open `index.html` in a browser —
-double-clicking it works, `file://` included.
+There is no build step and no dependencies. Open `index.html` or `shop.html` in
+a browser — double-clicking either works, `file://` included. Product links use
+URLs such as `shop.html#product/kenya`, so browsing and buying within either
+open page also works without a server. Serve the folder for reliable basket
+continuity between the two files; `file://` storage rules vary by browser.
 
 To serve it instead:
 
@@ -28,19 +32,21 @@ two `REPLACE_WITH_LIVE_URL` placeholders in `index.html` (`og:url` and
 ## Structure
 
 ```
-index.html          markup only — no inline CSS, no inline scripts
-css/                17 stylesheets, loaded in cascade order
-js/                 15 scripts, loaded in dependency order
+index.html          the scroll-led home page and compact product shelf
+shop.html           all products and hash-routed product detail views
+css/                19 stylesheets, loaded in cascade order
+js/                 18 scripts, loaded in dependency order
 assets/             the film, the stills, nine product photographs
 design-package.md   design decisions, and a log of every change with its reasoning
 ```
 
 ### CSS
 
-The `<link>` order in `index.html` *is* the cascade, so it is not alphabetical
+The `<link>` order in each HTML file *is* the cascade, so it is not alphabetical
 and should not be sorted. `base.css` is first; `responsive.css` is last, because
 the static-hero gates and the reduced-motion block live there and have to be able
-to overrule everything above them.
+to overrule everything above them. `catalog.css` only loads on the shop page;
+`transitions.css` loads on both pages.
 
 ### JavaScript
 
@@ -49,9 +55,11 @@ Classic scripts in a fixed order — deliberately **not** ES modules, because
 by double-click.
 
 Each file is its own closure. The five shared pieces (`reduce`, `rng`, `clamp`,
-`smoothstep`, `splitText`) live on `window.NP`, set up by `js/util.js`. The five
-shop files share their state through `NP.shop`, which `js/shop-state.js` builds
-and `panels`, `basket`, `products` and `account` read back.
+`smoothstep`, `splitText`) live on `window.NP`, set up by `js/util.js`. Commerce
+state is shared through `NP.shop`, which `js/shop-state.js` builds and the panel,
+basket, product, account and catalog components consume. The canonical nine
+product records live in `catalog-data.js` and are used to validate anything read
+from basket storage.
 
 | file | what it owns |
 | --- | --- |
@@ -65,11 +73,14 @@ and `panels`, `basket`, `products` and `account` read back.
 | `signup.js` | the newsletter band |
 | `pourline.js` | the line that draws itself down the page |
 | `runtime.js` | pause off-tab, follow reduced motion live |
-| `shop-state.js` | the basket and every element the four below reach for |
+| `catalog-data.js` | the nine canonical product records and detail copy |
+| `shop-state.js` | the persistent basket and every element the four below reach for |
 | `panels.js` | one disclosure behaviour, used by both drawers |
 | `basket.js` | drawing the basket and the checkout |
-| `products.js` | the add-to-basket buttons |
+| `products.js` | product detail links and add-to-basket controls |
 | `account.js` | sign in and sign up |
+| `catalog-page.js` | catalog filters, hash routes and product detail rendering |
+| `page-transitions.js` | the cross-page fade fallback for older browsers |
 
 `hero.js` is much larger than the rest on purpose. The film loader, the scroll
 drive and the gate logic share about fifteen pieces of live mutable state.
@@ -91,6 +102,15 @@ surface, which is worse than one honest component.
   Nothing about the page depends on the video arriving.
 - **Everything has a reduced-motion path**, and it is live in both directions —
   turning the preference on or off mid-visit is handled, not just read at load.
+- **The catalog does not need Vue or a build step.** Ordinary anchors provide
+  durable product URLs, History API routing swaps catalog/detail views, and the
+  native View Transitions API supplies that route movement where supported.
+  Navigation between the two HTML files uses a dependable CSS fade. Reduced
+  motion removes both.
+- **The basket stores only product IDs and quantities.** Current names and prices
+  are re-derived from `catalog-data.js` on load, so edited or stale local storage
+  cannot invent a price. If storage is unavailable, the in-memory basket still
+  works for the current page.
 - **There is no password field anywhere**, and there never should be. Sign-in is
   an emailed link. A real-looking password box on a demo page works exactly like
   a real one for whoever lands on it.

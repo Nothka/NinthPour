@@ -13,7 +13,10 @@
 .prod{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;
   display:flex;flex-direction:column;
   transition:transform .5s var(--ease),border-color .5s var(--ease)}
-.prod:hover{transform:translateY(-4px);border-color:var(--line-strong)}
+.prod:hover,.prod:focus-within{transform:translateY(-4px);border-color:var(--line-strong)}
+.product-visual-link{display:block;color:inherit;text-decoration:none}
+.pinfo h3 a{color:inherit;text-decoration:none}
+.pinfo h3 a:hover,.pinfo h3 a:focus-visible{color:var(--accent)}
 
 /* the photograph, and the print that sits on the bag inside it.
    .shot is the container the print measures itself against, so the lettering
@@ -70,6 +73,22 @@
   cursor:pointer;line-height:1;border-radius:999px;
   transition:background .3s var(--ease),color .3s var(--ease)}
 .qty button:hover{background:rgba(169,192,137,.1);color:var(--accent)}
+.qty button[disabled]{opacity:.38;cursor:not-allowed;background:none;color:var(--text-3)}
 .qval{min-width:24px;text-align:center;font-family:var(--mono);font-size:14px;color:var(--text)}
+.pdetail{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;margin-top:11px;
+  color:var(--text-2);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  text-underline-offset:4px;text-decoration-color:var(--line-interactive);transition:color .3s var(--ease)}
+.pdetail::after{content:"→";margin-left:7px;color:var(--accent)}
+.pdetail:hover{color:var(--text)}
 .add{flex:1;min-width:126px}
 .prod.added .add{background:var(--accent-hover);border-color:var(--accent-hover)}
+
+.catalog-callout{margin-top:clamp(34px,5vw,58px);display:flex;align-items:center;
+  justify-content:space-between;gap:26px;flex-wrap:wrap;padding:clamp(24px,4vw,42px);
+  border:1px solid var(--line-interactive);border-radius:18px;
+  background:linear-gradient(120deg,rgba(169,192,137,.09),rgba(169,192,137,.025))}
+.catalog-callout h3{font-size:clamp(24px,3vw,36px)}
+.catalog-callout p{max-width:54ch;margin-top:9px;color:var(--text-2)}
+.range-link{display:inline-flex;align-items:center;min-height:44px;margin-top:26px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--accent);text-underline-offset:5px}

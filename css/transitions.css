@@ -1,0 +1,22 @@
+/* Ninth Pour - transitions.css
+   Progressive page and product-route transitions. Links remain ordinary links. */
+
+::view-transition-old(root){animation:np-page-out .22s var(--ease) both}
+::view-transition-new(root){animation:np-page-in .32s var(--ease) both}
+::view-transition-group(*){animation-duration:.42s;animation-timing-function:var(--ease)}
+@keyframes np-page-out{to{opacity:0;transform:translateY(-5px)}}
+@keyframes np-page-in{from{opacity:0;transform:translateY(7px)}}
+
+body{animation:np-arrive .32s var(--ease) both;transition:opacity .18s var(--ease)}
+body.page-leaving{opacity:0}
+@keyframes np-arrive{from{opacity:0}to{opacity:1}}
+.catalog-view.route-out{opacity:0;transform:translateY(5px)}
+.catalog-view.route-in{animation:np-route-in .28s var(--ease) both}
+.catalog-view{transition:opacity .16s var(--ease),transform .16s var(--ease)}
+@keyframes np-route-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  body,.catalog-view{animation:none !important;transition:none !important}
+  ::view-transition-old(root),::view-transition-new(root),::view-transition-group(*){
+    animation-duration:.001ms !important;animation-delay:0s !important}
+}

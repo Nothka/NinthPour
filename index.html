@@ -38,6 +38,7 @@
 <link rel="stylesheet" href="css/faq.css">
 <link rel="stylesheet" href="css/cta.css">
 <link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/transitions.css">
 <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
@@ -52,6 +53,7 @@
     Ninth Pour
   </a>
   <div class="navlinks">
+    <a class="navshop" href="shop.html" data-transition>Shop</a>
     <button type="button" class="iconbtn" id="accountbtn"
             aria-expanded="false" aria-controls="accountpanel" aria-label="Your account">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -97,7 +99,7 @@
     <p id="bdemotext"></p>
     <p class="dsmall">Ninth Pour is an invented brand and this page is a portfolio piece, so the checkout stops here on purpose. Nothing is charged, no card form is shown and no order exists.</p>
   </div>
-  <p class="bshoplink"><a href="#prices" id="bgoshop">See what is on the shelf</a></p>
+  <p class="bshoplink"><a href="shop.html" id="bgoshop" data-transition>See the whole shelf</a></p>
 </div>
 
 <div class="bpanel apanel" id="accountpanel" role="dialog" aria-label="Your account" hidden>
@@ -165,7 +167,7 @@
         <h2 data-split="word">Ninth Pour</h2>
         <p class="sub">Small roasts. The date is on the bag.</p>
         <div class="btnrow">
-          <a class="btn" href="#start">Start with a bag</a>
+          <a class="btn" href="shop.html" data-transition>Shop the shelf</a>
           <a class="btn ghost" href="#date">See how it works</a>
         </div>
       </div>
@@ -183,7 +185,7 @@
     <span class="kickr">Small batch coffee</span>
     <h1>Nine pours to get it right. The ninth one is yours.</h1>
     <p class="sub">Small batch coffee, roasted this week, with the date on the bag.</p>
-    <div class="btnrow"><a class="btn" href="#start">Start with a bag</a></div>
+    <div class="btnrow"><a class="btn" href="shop.html" data-transition>Shop the shelf</a></div>
   </div>
 </section>
 
@@ -259,7 +261,7 @@
       <div class="step">
         <svg class="ico" viewBox="0 0 72 72" aria-hidden="true"><path d="M24 20h24l4 34a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4Z"/><path d="M26 20l3-8h14l3 8"/><line x1="20" y1="36" x2="52" y2="36"/></svg>
         <h3>Pick a roast</h3>
-        <p>Two coffees, one light and one dark. Take one, or take both and stop thinking about it.</p>
+        <p>Six coffees: three regulars and three that follow the harvest. Pick by flavour, or let the shelf make the choice manageable.</p>
         <span class="num">Step one</span>
       </div>
       <div class="step">
@@ -282,26 +284,43 @@
 <section class="sec alt" id="coffees">
   <div class="wrap">
     <span class="eyebrow rise">04 / What is in the bag</span>
-    <h2 class="rise">Two coffees. That is the whole range.</h2>
+    <h2 class="rise">Six coffees. Three stay, three come and go.</h2>
+    <p class="lede rise">Ninth Light, Dark and Decaf are the regulars. The other three follow the harvest and leave when the shelf is empty. Every bag is 250g, roasted on Monday and €14.</p>
     <div class="coffees rise">
       <div class="row">
-        <h3>Ninth Light</h3>
+        <h3><a href="shop.html#product/light" data-transition>Ninth Light</a></h3>
         <p class="notes">Tastes like red apple, brown sugar and a clean finish. If you drink it black, start here.</p>
-        <span class="date">Roast day Mon 24 Aug</span>
+        <span class="date">Always here</span>
       </div>
       <div class="row">
-        <h3>Ninth Dark</h3>
+        <h3><a href="shop.html#product/dark" data-transition>Ninth Dark</a></h3>
         <p class="notes">Tastes like cocoa, toasted hazelnut and a heavy body. Made for milk, and it holds up to it.</p>
-        <span class="date">Roast day Mon 24 Aug</span>
+        <span class="date">Always here</span>
       </div>
       <div class="row">
-        <h3>Ninth Decaf</h3>
+        <h3><a href="shop.html#product/decaf" data-transition>Ninth Decaf</a></h3>
         <p class="notes">Tastes like cocoa and dried fig, without the part that keeps you up. Sugarcane process, not solvents.</p>
-        <span class="date">Roast day Mon 24 Aug</span>
+        <span class="date">Always here</span>
+      </div>
+      <div class="row">
+        <h3><a href="shop.html#product/kenya" data-transition>Kenya, Nyeri</a></h3>
+        <p class="notes">Blackcurrant, tomato leaf and bright acidity. The one that wakes you properly.</p>
+        <span class="date">This month</span>
+      </div>
+      <div class="row">
+        <h3><a href="shop.html#product/sumatra" data-transition>Sumatra, Aceh</a></h3>
+        <p class="notes">Cedar, dark chocolate and a faint savoury note. Not for everyone; loved by some.</p>
+        <span class="date">This month</span>
+      </div>
+      <div class="row">
+        <h3><a href="shop.html#product/guatemala" data-transition>Guatemala, Huehuetenango</a></h3>
+        <p class="notes">Milk chocolate, orange peel and the easiest cup here.</p>
+        <span class="date">This month</span>
       </div>
     </div>
-    <p class="plainly rise">Yes, that is three rows under a heading that says two. Nobody counts the decaf, and we are not going to start.</p>
+    <p class="plainly rise">The first three are the dependable ones. The next three give us room to follow what tastes good now, without turning the shelf into homework.</p>
     <p class="plainly rise">We write the flavours in plain words. A bag that promises jasmine and bergamot and then tastes like coffee helps nobody, and it makes people feel stupid for not finding the jasmine.</p>
+    <a class="range-link rise" href="shop.html" data-transition>See every coffee in detail</a>
   </div>
 </section>
 
@@ -317,7 +336,7 @@
       </blockquote>
       <div class="rise">
         <blockquote class="qsmall">
-          <p>Two coffees is the right number of coffees. I have opinions about shops with fourteen.</p>
+          <p>Six coffees is a shelf I can understand. Three stay put, three give me a reason to look again.</p>
           <cite>Tomás, Lisbon</cite>
         </blockquote>
         <blockquote class="qsmall">
@@ -335,6 +354,10 @@
     <span class="eyebrow rise">06 / What it costs</span>
     <h2 class="rise">One price, whichever bag.</h2>
     <p class="lede rise">Every bag is 250g and €14, whether it is a regular or something that turned up this month. Postage is free anywhere in the EU. The kit costs what it costs.</p>
+    <aside class="catalog-callout rise">
+      <div><h3>The whole shelf has its own page.</h3><p>Open any product for its full description, tasting notes, specifications and buying controls.</p></div>
+      <a class="btn" href="shop.html" data-transition>Shop all nine products</a>
+    </aside>
 
     <div class="shelf rise">
       <h3 class="shelfh">The regulars <span>Always here</span></h3>
@@ -403,7 +426,7 @@
         <div class="pinfo">
           <h3>Ninth Decaf</h3>
           <p>Cocoa and dried fig, without the part that keeps you up. Sugarcane process.</p>
-          <span class="pmeta">250g · Decaf</span>
+          <span class="pmeta">250g · Sugarcane decaf</span>
           <div class="buy">
             <div class="qty">
               <button type="button" class="qstep" data-d="-1" aria-label="One fewer Ninth Decaf">&minus;</button>
@@ -433,8 +456,8 @@
         </div>
         <div class="pinfo">
           <h3>Kenya, Nyeri</h3>
-          <p>Blackcurrant and tomato leaf, and an acidity that will wake you up properly.</p>
-          <span class="pmeta">250g · Filter roast</span>
+          <p>Blackcurrant, tomato leaf and an acidity that wakes you up properly.</p>
+          <span class="pmeta">250g · Washed · Filter roast</span>
           <div class="buy">
             <div class="qty">
               <button type="button" class="qstep" data-d="-1" aria-label="One fewer Kenya, Nyeri">&minus;</button>
@@ -459,7 +482,7 @@
         <div class="pinfo">
           <h3>Sumatra, Aceh</h3>
           <p>Cedar, dark chocolate and something faintly savoury. Not for everyone, loved by some.</p>
-          <span class="pmeta">250g · Espresso roast</span>
+          <span class="pmeta">250g · Wet hulled · Espresso roast</span>
           <div class="buy">
             <div class="qty">
               <button type="button" class="qstep" data-d="-1" aria-label="One fewer Sumatra, Aceh">&minus;</button>
@@ -483,8 +506,8 @@
         </div>
         <div class="pinfo">
           <h3>Guatemala, Huehuetenango</h3>
-          <p>Milk chocolate, orange peel, and the easiest cup on this page.</p>
-          <span class="pmeta">250g · Filter roast</span>
+          <p>Milk chocolate, orange peel and the easiest cup on this page.</p>
+          <span class="pmeta">250g · Washed · Filter roast</span>
           <div class="buy">
             <div class="qty">
               <button type="button" class="qstep" data-d="-1" aria-label="One fewer Guatemala, Huehuetenango">&minus;</button>
@@ -580,7 +603,7 @@
       <div class="qa"><button type="button">What if I end up with too much coffee?</button>
         <div class="ans"><p>Then slow it down. Every two weeks suits most people who drink a cup or two a day. Every four weeks suits everybody else. Change it or skip a delivery any time. Bags piling up in your cupboard means we got the rhythm wrong, not you.</p></div></div>
       <div class="qa"><button type="button">What if I do not like it?</button>
-        <div class="ans"><p>Tell us and we will send the other roast, free. If neither one is for you, we stop the subscription and refund the bag you did not enjoy. We would rather lose the sale than have you drinking coffee you are not enjoying out of politeness.</p></div></div>
+        <div class="ans"><p>Tell us and we will send another roast, free. If none of the six is for you, we stop the subscription and refund the bag you did not enjoy. We would rather lose the sale than have you drinking coffee you are not enjoying out of politeness.</p></div></div>
       <div class="qa"><button type="button">Is it really better than supermarket beans?</button>
         <div class="ans"><p>It is fresher, and freshness is the part you can taste with no training at all. Supermarket bags usually carry a best before date a year out and no roast date anywhere. Ours carries the roast date and very little else, because that is the number that changes how the coffee tastes.</p></div></div>
       <div class="qa"><button type="button">Do I need a grinder?</button>
@@ -615,9 +638,9 @@
 
 <footer>
   <div class="wrap">
-    <p class="fnote"><svg class="fmark" viewBox="0 0 40 48" fill="none" aria-hidden="true"><circle cx="20" cy="15.5" r="9.2" stroke="currentColor" stroke-width="2.8"/><path d="M28.9 19.2C28.2 31 24.4 37.6 17.4 43.6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>Ninth Pour is a made up coffee brand, built to show what a scroll driven website can look like. The photographs were generated with AI, the quotes are invented, and there is no coffee to buy.</p>
+    <p class="fnote"><svg class="fmark" viewBox="0 0 40 48" fill="none" aria-hidden="true"><circle cx="20" cy="15.5" r="9.2" stroke="currentColor" stroke-width="2.8"/><path d="M28.9 19.2C28.2 31 24.4 37.6 17.4 43.6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>Ninth Pour is a made up coffee brand, built to show what a scroll driven website can look like. The photographs were generated with AI, the products and quotes are invented, and there is nothing to buy.</p>
     <div class="flinks">
-      <a href="#date">The date</a><a href="#how">How it works</a><a href="#coffees">Coffees</a><a href="#prices">The shop</a><a href="#says">What people say</a><a href="#questions">Questions</a><a href="#start">Start with a bag</a>
+      <a href="#date">The date</a><a href="#how">How it works</a><a href="#coffees">Coffees</a><a href="shop.html" data-transition>Shop</a><a href="#says">What people say</a><a href="#questions">Questions</a><a href="#start">Start with a bag</a>
     </div>
     <p class="fsmall">Built as a demonstration. The basket works, the checkout stops at a notice on purpose: nothing is charged, no card details are ever asked for, and no email is stored.</p>
   </div>
@@ -627,6 +650,7 @@
      on file://, and this page has to open by double-clicking it. Each file is
      its own closure; util.js puts the shared handful on window.NP. -->
 <script src="js/util.js"></script>
+<script src="js/catalog-data.js"></script>
 <script src="js/hero.js"></script>
 <script src="js/nav.js"></script>
 <script src="js/reveal.js"></script>
@@ -644,5 +668,6 @@
 <script src="js/basket.js"></script>
 <script src="js/products.js"></script>
 <script src="js/account.js"></script>
+<script src="js/page-transitions.js"></script>
 </body>
 </html>

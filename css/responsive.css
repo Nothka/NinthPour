@@ -26,6 +26,10 @@
   .qa .ans p{padding-right:0}
 }
 @media (max-width:340px){
+  .nav{padding-left:12px;padding-right:12px;gap:6px}
+  .navlinks{gap:5px}
+  .brand{font-size:18px;gap:7px}
+  .navshop{padding-left:10px;padding-right:10px;font-size:11px}
   .buy{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
   .buy .qty{justify-self:start}
   .buy .add{width:100%;min-width:0}
@@ -35,6 +39,8 @@
    are visually compact on desktop. */
 @media (pointer:coarse){
   .brand{min-height:44px}
+  .navshop{min-height:44px}
+  .iconbtn{width:44px;height:44px}
   .qty button,.bline .bqty button{width:44px;height:44px}
   .bpclose{width:44px;height:44px;margin:-10px -10px 0 0}
   .bline .brm{min-width:44px;min-height:44px}

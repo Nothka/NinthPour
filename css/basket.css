@@ -9,6 +9,8 @@
 .bline{display:grid;grid-template-columns:1fr auto;gap:10px 12px;align-items:center;
   padding:14px 0;border-bottom:1px solid var(--line)}
 .bline .bn{grid-column:1;color:var(--text);font-size:16px}
+.bline a.bn{text-decoration:none;transition:color .25s var(--ease)}
+.bline a.bn:hover{color:var(--accent)}
 .bline .bn small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;
   color:var(--text-2);margin-top:4px}
 .bline .bp{grid-column:2;justify-self:end;align-self:start;padding-top:2px;

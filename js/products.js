@@ -12,25 +12,69 @@ var
 var basket = S.basket, render = S.render, bumpBadge = S.bumpBadge;
 
 /* ---------- the product cards ---------- */
-Array.prototype.forEach.call(document.querySelectorAll('.prod'), function(prod){
+function addDetailLinks(prod,id,name){
+  if(prod.hasAttribute('data-no-detail-link')) return;
+  var href='shop.html#product/'+encodeURIComponent(id);
+  var shot=prod.querySelector('.shot');
+  if(shot&&shot.parentNode!==prod) shot=null;
+  if(shot){
+    var visual=document.createElement('a');
+    visual.className='product-visual-link';
+    visual.href=href;
+    visual.setAttribute('aria-label','View ' + name + ' details');
+    visual.setAttribute('data-product-route',id);
+    visual.setAttribute('data-transition','');
+    visual.tabIndex=-1;
+    prod.insertBefore(visual,shot);
+    visual.appendChild(shot);
+  }
+  var info=prod.querySelector('.pinfo'), buy=prod.querySelector('.buy');
+  if(info&&buy&&!info.querySelector('.pdetail')){
+    var detail=document.createElement('a');
+    detail.className='pdetail';
+    detail.href=href;
+    detail.textContent='View full details';
+    detail.setAttribute('aria-label','View '+name+' details');
+    detail.setAttribute('data-product-route',id);
+    detail.setAttribute('data-transition','');
+    info.insertBefore(detail,buy);
+  }
+}
+
+function bindProduct(prod){
+  if(prod.getAttribute('data-shop-bound')==='true') return;
   var id    = prod.getAttribute('data-id');
-  var name  = prod.getAttribute('data-name');
-  var price = parseFloat(prod.getAttribute('data-price'));
-  var kind  = prod.getAttribute('data-kind');
-  var unit  = prod.getAttribute('data-unit');
+  var canonical = NP.productById&&NP.productById[id];
+  /* The home shelf remains readable without JS, so it repeats a few fields in
+     markup. Commerce always trusts the canonical catalog record when one exists. */
+  var name  = canonical?canonical.name:prod.getAttribute('data-name');
+  var price = canonical?canonical.price:parseFloat(prod.getAttribute('data-price'));
+  var kind  = canonical?canonical.kind:prod.getAttribute('data-kind');
+  var unit  = canonical?canonical.unit:prod.getAttribute('data-unit');
   var val   = prod.querySelector('.qval');
   var add   = prod.querySelector('.add');
-  var q = 1;
+  addDetailLinks(prod,id,name);
+  if(!val||!add) return;
+  prod.setAttribute('data-shop-bound','true');
+  var q = Math.min(12,Math.max(1,parseInt(val.textContent,10)||1));
   var addedTimer = null, showingAdded = false;
+  var steps=prod.querySelectorAll('.qstep');
+  var qty=prod.querySelector('.qty');
+  if(qty){ qty.setAttribute('role','group'); qty.setAttribute('aria-label','Quantity for '+name); }
+  val.setAttribute('aria-live','polite');
 
   function updateAdd(){
     var total = EUR(price * q);
     add.setAttribute('aria-label','Add ' + q + ' × ' + name + ' to basket, ' + total);
     if(!showingAdded) add.textContent = 'Add · ' + total;
+    Array.prototype.forEach.call(steps,function(step){
+      var d=parseInt(step.getAttribute('data-d'),10);
+      step.disabled=(d<0&&q<=1)||(d>0&&q>=12);
+    });
   }
   updateAdd();
 
-  Array.prototype.forEach.call(prod.querySelectorAll('.qstep'), function(b){
+  Array.prototype.forEach.call(steps, function(b){
     b.addEventListener('click', function(){
       q = Math.min(12, Math.max(1, q + parseInt(b.getAttribute('data-d'), 10)));
       val.textContent = q;
@@ -61,7 +105,13 @@ Array.prototype.forEach.call(document.querySelectorAll('.prod'), function(prod){
       updateAdd();
     }, 1100);
   });
-});
+}
+
+function bindProducts(root){
+  Array.prototype.forEach.call((root||document).querySelectorAll('.prod'),bindProduct);
+}
+S.bindProducts=bindProducts;
+bindProducts(document);
 
 clearBtn.addEventListener('click', function(){
   for(var ck in cart) delete cart[ck];  /* same object, emptied: the other files hold a reference to it */

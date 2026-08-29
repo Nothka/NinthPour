@@ -34,29 +34,32 @@ states, the stamp, and one or two moments of emphasis.
 | 1 | 0.00–0.20 | the ribbon just begins to fall toward the empty cup | "Nine pours to get it right." | drift-down |
 | 2 | 0.24–0.44 | the stream lands, crema blooms | "The ninth one is yours." | word-punch with overshoot |
 | 3 | 0.48–0.68 | the cup fills, steam climbs | "Roasted this week, not last season." | blur-to-sharp |
-| 4 | 0.76–1.00 | the cup full and still, steam curling | H: "Ninth Pour" / S: "Small roasts. The date is on the bag." / CTA: "Start with a bag" | word-by-word rise, staged settle |
+| 4 | 0.76–1.00 | the cup full and still, steam curling | H: "Ninth Pour" / S: "Small roasts. The date is on the bag." / CTA: "Shop the shelf" | word-by-word rise, staged settle |
 
 Text lives in the LEFT half. The cup and the pour hold the right third. Action lane stays clear.
 
 ## 5. Static hero copy (phones, reduced motion)
 H: "Nine pours to get it right. The ninth one is yours."
 S: "Small batch coffee, roasted this week, with the date on the bag."
-CTA: "Start with a bag"
+CTA: "Shop the shelf"
 
-## 6. Below the fold (every section funnels to #start)
+## 6. Below the fold (the journey leads to the form or the shop)
 1. **The promise** — the settle carries into a short statement of the one idea.
 2. **Look at the bag** — the signature section. The roast date stamp, big.
    Interactive moment lives here: press and hold to stamp a bag with today's date.
    Completing it lights the section's three facts in sequence.
 3. **How it works** — three steps, equal treatment: pick a roast, we roast Monday, it lands Thursday.
-4. **The coffees** — three cards, tasting notes written in plain words, each with its roast date.
+4. **The coffees** — all six coffees in a compact overview: three regulars and three seasonal lots, each linked to its full details.
 5. **What people say** — quotes.
-6. **Pricing** — honest, one table, no tiers theatre.
+6. **Pricing** — three honest shelves, no tiers theatre, with a direct route to the full catalog.
 7. **Questions** — the real objections: too much coffee, what if I do not like it,
    worth it against supermarket beans, can I pause.
-8. **Start with a bag** — the single call to action and the form.
+8. **Start with a bag** — the email form, alongside direct routes into the separate shop.
    Form handling: JS-only success state (the brand is invented, so no submissions go anywhere).
 9. **Footer** — discloses that Ninth Pour is a made-up brand and the imagery is AI generated.
+
+The second page, `shop.html`, is the canonical shelf: nine product cards, filters for coffee
+and kit, and one deep-linked detail route for every product.
 
 ## 7. Vector layer plan
 - The stamp: hand-drawn SVG ring stamp, ink texture via feTurbulence, slight rotation.
@@ -90,8 +93,8 @@ words, and the body-copy sweep for AI tells, before anyone sees it.
 - Brand mark: a nine drawn as a pour. The ring is the cup, the tail is the stream.
   One SVG at viewBox 40x48, used in the nav, the footer, the favicon and printed on the
   bags. Verified legible from 16px up.
-- Third coffee added: Ninth Decaf. Section 04 keeps the heading "Two coffees" and owns the
-  contradiction in the copy, because the restraint joke is the strongest line on the page.
+- Third coffee added: Ninth Decaf. The earlier deliberately contradictory two-coffee framing
+  was later retired when the range grew to six; see the 29 Aug catalog pass below.
 - Section 06 is now the shop. Three photographed bags, quantity steppers, a working basket
   with running totals in euros, and a checkout that stops at a labelled demo notice.
   There is no card form and no input of any kind inside the section, by design: a portfolio
@@ -127,9 +130,8 @@ words, and the body-copy sweep for AI tells, before anyone sees it.
 ## Second pass
 - Nine products across three shelves. The regulars (Light, Dark, Decaf), a rotating shelf of
   single origins (Kenya Nyeri, Sumatra Aceh, Guatemala Huehuetenango) and the kit (dripper,
-  grinder, mug). The rotating framing exists so the range can grow without contradicting
-  "Two coffees is the right number of coffees. I have opinions about shops with fourteen."
-  That line is the best on the page and outranked a tidier information architecture.
+  grinder, mug). The initial limited-range joke was kept during this pass, then retired once
+  the six-coffee catalog became the clearer information architecture.
 - Coffee is one price at 14 euros whichever bag. The kit is priced per item, so the basket
   counts "bags" only while everything in it is coffee and switches to "items" otherwise, and
   each line carries its own unit (250g, ceramic, hand crank, 300ml) rather than a hardcoded one.
@@ -138,8 +140,8 @@ words, and the body-copy sweep for AI tells, before anyone sees it.
   the crank arm drags its bounding box left, which a centred guess got wrong.
 - Kenya prints in cream, not the dark ink the other bags use. Terracotta sits at a middle
   luminance where dark ink only reached 3.07 to 1; cream reaches 5.41.
-- The nav is two icons and nothing else. Section links moved to the footer, which now carries
-  the full set. The account panel is passwordless by design: no password field exists anywhere
+- The nav was reduced to two icons while section links moved to the footer; the later catalog
+  pass added one explicit Shop pill beside them. The account panel is passwordless by design: no password field exists anywhere
   on the page, because a real-looking one on a deployed demo works exactly like a real one for
   whoever lands on it, and people reuse passwords. An emailed link is what a shop this size
   would actually do, so nothing is faked to avoid the problem.
@@ -341,3 +343,38 @@ fallbacks keep the content visible.
 The press-and-hold stamp now disables text selection and the WebKit touch callout
 on the complete control, its SVG lettering and the hold label. Holding the stamp
 therefore advances the interaction without highlighting text on phones or desktop.
+
+---
+
+## Change log — six-coffee catalog and product routes (29 Aug)
+
+The home-page range now tells the truth: six coffees, with Light, Dark and Decaf always
+available and Kenya, Sumatra and Guatemala presented as the current harvest-led shelf.
+Every coffee in the overview and every product card is a real link to a full detail view.
+The old two-coffee description, testimonial and FAQ references were updated together so
+the same range is described everywhere.
+
+`shop.html` is a separate catalog for all nine products. It has All, Coffee and Kit filters,
+stable `#product/<id>` URLs, one `h1` per product, a large image, price, availability,
+tasting or material notes, two paragraphs of detail, four specifications, buying controls,
+and three related products. Invalid product IDs land on a useful not-found state. Catalog
+scroll position is restored after opening a product and going Back.
+
+Vue was considered but not added. The project promises no build step, no dependencies and
+working `file://` pages; a framework would weaken all three without improving this small
+route graph. Ordinary anchors remain the navigation contract, the History API swaps local
+catalog/detail views, and the native View Transitions API adds that route movement in
+browsers that support it. Navigation between the two HTML files uses a dependable short
+fade, and reduced motion bypasses both paths.
+
+The basket now follows visitors between home, catalog and detail routes through local
+storage. Only validated product IDs and quantities are stored; names, units and prices are
+always rebuilt from `catalog-data.js`. Quantity groups are labelled, controls disable at
+their limits, kit is no longer announced as bags, and basket names link back to details.
+
+Verified in headless Chrome at 320, 390, 768, 1280 and 1440px: nine visible catalog cards,
+six coffee and three kit filter results, all nine direct detail routes complete, invalid
+routes handled, no horizontal overflow, Back restores the chosen filter, catalog scroll and
+originating product focus, mixed baskets persist through refresh and served cross-page
+navigation, reduced-motion routing works without animation, and a direct `file://` product
+URL renders correctly. No console or JavaScript errors.
