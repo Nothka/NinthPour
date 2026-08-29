@@ -331,5 +331,13 @@ Verified in headless Chrome at 390×844 and 320×568: all nine cards are visible
 there is zero horizontal overflow, product and basket interactions complete,
 every tested touch target is 44px, drawer focus wraps and restores, rotation
 switches drawer mode correctly, signup and FAQ controls expose the expected
-live, invalid and expanded states,
-and both reduced-motion and JavaScript-disabled fallbacks keep the content visible.
+live, invalid and expanded states, and both reduced-motion and JavaScript-disabled
+fallbacks keep the content visible.
+
+---
+
+## Change log — stamp hold selection (29 Aug)
+
+The press-and-hold stamp now disables text selection and the WebKit touch callout
+on the complete control, its SVG lettering and the hold label. Holding the stamp
+therefore advances the interaction without highlighting text on phones or desktop.
