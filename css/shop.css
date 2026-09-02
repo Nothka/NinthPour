@@ -2,13 +2,6 @@
    S6 - the shelves, the product cards, the print on the bags */
 
 /* S6 shop */
-.shelf{margin-top:clamp(38px,5vw,60px)}
-.shelfh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
-  font-size:clamp(19px,2vw,24px);letter-spacing:-.014em;
-  padding-bottom:14px;border-bottom:1px solid var(--line)}
-.shelfh span{font-family:var(--mono);font-size:11px;letter-spacing:.15em;
-  text-transform:uppercase;color:var(--accent);font-weight:400}
-.shelf .shop{margin-top:26px}
 .shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,28px);margin-top:52px}
 .prod{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;
   display:flex;flex-direction:column;

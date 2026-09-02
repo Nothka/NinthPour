@@ -49,7 +49,7 @@ var products = [
     facts:[["Origin","Huila, Colombia"],["Process","Sugarcane decaf"],["Roast","Medium"],["Best with","Filter, espresso, after dinner"]]
   },
   {
-    id:"kenya", kind:"coffee", group:"seasonal", name:"Kenya, Nyeri", price:14, unit:"250g",
+    id:"kenya", kind:"coffee", group:"seasonal", name:"Kenya", price:14, unit:"250g",
     image:"assets/bag-kenya.webp",
     alt:"A terracotta red Ninth Pour bag standing on an oak counter in window light",
     summary:"Blackcurrant, tomato leaf and an acidity that wakes you up properly.",
@@ -63,7 +63,7 @@ var products = [
     facts:[["Origin","Nyeri, Kenya"],["Process","Washed"],["Roast","Light · Filter"],["Best with","V60, Kalita, AeroPress"]]
   },
   {
-    id:"sumatra", kind:"coffee", group:"seasonal", name:"Sumatra, Aceh", price:14, unit:"250g",
+    id:"sumatra", kind:"coffee", group:"seasonal", name:"Sumatra", price:14, unit:"250g",
     image:"assets/bag-sumatra.webp",
     alt:"A slate blue Ninth Pour bag standing on an oak counter in window light",
     summary:"Cedar, dark chocolate and something faintly savoury. Not for everyone, loved by some.",
@@ -77,7 +77,7 @@ var products = [
     facts:[["Origin","Aceh, Sumatra"],["Process","Wet hulled"],["Roast","Medium-dark · Espresso"],["Best with","Espresso, moka pot, French press"]]
   },
   {
-    id:"guatemala", kind:"coffee", group:"seasonal", name:"Guatemala, Huehuetenango", price:14, unit:"250g",
+    id:"guatemala", kind:"coffee", group:"seasonal", name:"Guatemala", price:14, unit:"250g",
     image:"assets/bag-guatemala.webp",
     alt:"A golden ochre Ninth Pour bag standing on an oak counter in window light",
     summary:"Milk chocolate, orange peel and the easiest cup on this page.",

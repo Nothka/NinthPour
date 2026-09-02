@@ -1,6 +1,5 @@
 /* Ninth Pour - page-transitions.js
-   A dependable fade between HTML files. Catalog/detail routes use the native
-   View Transitions API separately when it is available. */
+   A dependable fade between HTML files. */
 
 (function (NP) {
 "use strict";

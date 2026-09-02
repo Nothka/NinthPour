@@ -1,6 +1,7 @@
 /* Ninth Pour - panels.js
-   One disclosure behaviour, opened twice: the basket drawer and the
-   account drawer. Whichever opens closes the other. */
+   One disclosure behaviour, shared by the basket drawer, the account drawer,
+   and (from catalog-page.js) the product detail dialog. Whichever opens
+   closes the others. */
 
 (function (NP) {
 "use strict";
@@ -16,14 +17,15 @@ var
    Two disclosures in the nav that must never be open at once, so they share one
    implementation rather than two that drift apart. */
 var panels = [];
-function disclosure(btn, panel, onOpen){
-  var d = { btn:btn, panel:panel, isOpen:false };
+function disclosure(btn, panel, onOpen, opts){
+  opts = opts || {};
+  var d = { btn:btn, panel:panel, isOpen:false, alwaysScrim:!!opts.alwaysScrim };
   d.open = function(){
     if(d.isOpen) return;
     panels.forEach(function(p){ if(p !== d) p.close(false); });
     d.isOpen = true;
     panel.hidden = false;
-    if(narrow.matches){
+    if(narrow.matches || d.alwaysScrim){
       scrim.hidden = false;
       document.body.classList.add('panel-open');
       panel.setAttribute('aria-modal','true');
@@ -32,15 +34,16 @@ function disclosure(btn, panel, onOpen){
     }
     /* one frame laid out but not yet .open, so the transition has somewhere to run from */
     requestAnimationFrame(function(){ panel.classList.add('open'); scrim.classList.add('open'); });
-    btn.setAttribute('aria-expanded','true');
+    if(btn) btn.setAttribute('aria-expanded','true');
     if(onOpen) onOpen();
   };
   d.close = function(returnFocus){
     if(!d.isOpen) return;
+    if(opts.onClose) opts.onClose();
     d.isOpen = false;
     panel.classList.remove('open');
     panel.removeAttribute('aria-modal');
-    btn.setAttribute('aria-expanded','false');
+    if(btn) btn.setAttribute('aria-expanded','false');
     if(!panels.some(function(p){ return p.isOpen; })){
       scrim.classList.remove('open');
       document.body.classList.remove('panel-open');
@@ -50,9 +53,9 @@ function disclosure(btn, panel, onOpen){
       if(!panels.some(function(p){ return p.isOpen; })) scrim.hidden = true;
     };
     if(reduce.matches) settle(); else setTimeout(settle, 320);
-    if(returnFocus !== false) btn.focus();
+    if(returnFocus !== false && btn) btn.focus();
   };
-  btn.addEventListener('click', function(){ d.isOpen ? d.close() : d.open(); });
+  if(btn) btn.addEventListener('click', function(){ d.isOpen ? d.close() : d.open(); });
   panels.push(d);
   return d;
 }
@@ -64,7 +67,7 @@ var account = disclosure(accBtn, accPanel, function(){ accClose.focus(); });
    bottom-sheet breakpoint while it is open. */
 function syncPanelMode(){
   var current=panels.filter(function(p){ return p.isOpen; })[0];
-  var modal=!!current&&narrow.matches;
+  var modal=!!current&&(narrow.matches||current.alwaysScrim);
   document.body.classList.toggle('panel-open',modal);
   panels.forEach(function(p){
     if(modal&&p===current) p.panel.setAttribute('aria-modal','true');
@@ -90,9 +93,9 @@ document.addEventListener('keydown', function(e){
     panels.forEach(function(p){ if(p.isOpen) p.close(); });
     return;
   }
-  if(e.key !== 'Tab' || !narrow.matches) return;
+  if(e.key !== 'Tab') return;
   var current = panels.filter(function(p){ return p.isOpen; })[0];
-  if(!current) return;
+  if(!current || !(narrow.matches || current.alwaysScrim)) return;
   var focusable = Array.prototype.filter.call(
     current.panel.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])'),
     function(el){ return el.offsetWidth > 0 || el.offsetHeight > 0; }
@@ -111,12 +114,13 @@ document.addEventListener('keydown', function(e){
    would close on mousedown and reopen on click */
 document.addEventListener('mousedown', function(e){
   panels.forEach(function(p){
-    if(p.isOpen && !p.panel.contains(e.target) && !p.btn.contains(e.target)) p.close(false);
+    if(p.isOpen && !p.panel.contains(e.target) && !(p.btn && p.btn.contains(e.target))) p.close(false);
   });
 });
 
 /* handed to the files after this one */
 S.basket = basket;
 S.account = account;
+S.disclosure = disclosure;
 
 })(window.NP);

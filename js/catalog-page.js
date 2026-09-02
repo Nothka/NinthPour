@@ -1,11 +1,17 @@
 /* Ninth Pour - catalog-page.js
-   The full shelf and its smooth, deep-linkable product detail routes. */
+   The full shelf, and its deep-linkable product detail dialog. The grid stays
+   mounted at all times; a product route opens a modal on top of it instead of
+   replacing the page, so the shelf underneath keeps its scroll position. */
 
 (function (NP) {
 "use strict";
 var root=document.getElementById('catalogview');
 var products=NP.catalog||[], byId=NP.productById||{}, reduce=NP.reduce;
 if(!root) return;
+
+var productPanel=document.getElementById('productpanel');
+var productBody=document.getElementById('productbody');
+var productClose=document.getElementById('pmclose');
 
 var originalDescription=(document.querySelector('meta[name="description"]')||{}).content||'';
 var lastCatalogScroll=0;
@@ -24,7 +30,7 @@ function visual(p,eager){
   var overlay=p.kind==='coffee'
     ? '<div class="print '+p.printClass+'" aria-hidden="true">'+mark+'<span class="pbrand">Ninth Pour</span><span class="prule"></span><span class="pname">'+p.bagName+'</span><span class="porigin">'+p.bagOrigin+'</span></div>'
     : '<span class="stamp '+p.stampClass+'" aria-hidden="true">'+kitMark+'</span>';
-  return '<div class="shot" style="view-transition-name:product-'+p.id+'"><img src="'+p.image+'" width="560" height="585" '+(eager?'fetchpriority="high"':'loading="lazy"')+' decoding="async" alt="'+p.alt+'">'+overlay+'</div>';
+  return '<div class="shot"><img src="'+p.image+'" width="560" height="585" '+(eager?'fetchpriority="high"':'loading="lazy"')+' decoding="async" alt="'+p.alt+'">'+overlay+'</div>';
 }
 function buy(p){
   return '<div class="buy"><div class="qty"><button type="button" class="qstep" data-d="-1" aria-label="One fewer '+p.name+'">&minus;</button><output class="qval" aria-label="'+p.name+', quantity">1</output><button type="button" class="qstep" data-d="1" aria-label="One more '+p.name+'">+</button></div><button type="button" class="btn add">Add · '+EUR(p.price)+'</button></div>';
@@ -60,30 +66,18 @@ function catalogMarkup(){
 function facts(p){
   return '<dl class="product-facts">'+p.facts.map(function(f){ return '<div><dt>'+f[0]+'</dt><dd>'+f[1]+'</dd></div>'; }).join('')+'</dl>';
 }
-function related(p){
-  var peers=products.filter(function(x){ return x.id!==p.id&&x.kind===p.kind; }).slice(0,3);
-  if(peers.length<3) peers=peers.concat(products.filter(function(x){ return x.id!==p.id&&x.kind!==p.kind; }).slice(0,3-peers.length));
-  return '<section class="related" aria-labelledby="related-title"><h2 id="related-title">Keep looking</h2><div class="related-grid">'
-    +peers.map(function(x){ return '<a class="related-card" href="'+routeHref(x.id)+'" data-product-route="'+x.id+'"><img src="'+x.image+'" width="92" height="92" loading="lazy" decoding="async" alt=""><span><strong>'+x.name+'</strong><span>'+EUR(x.price)+' · '+x.availability+'</span></span></a>'; }).join('')
-    +'</div></section>';
-}
-function detailMarkup(p){
-  return '<section class="product-detail"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb">'
-    +'<a href="shop.html" data-catalog-route>All products</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">'+p.name+'</span></nav>'
-    +'<div class="detail-grid"><div class="detail-media">'+visual(p,true)+'</div>'
+function modalMarkup(p){
+  return '<div class="detail-grid"><div class="detail-media">'+visual(p,true)+'</div>'
     +'<article class="prod detail-product" '+attrs(p,' data-no-detail-link')+'><span class="availability">'+p.label+' · '+p.availability+'</span>'
-    +'<h1 tabindex="-1" style="view-transition-name:title-'+p.id+'">'+p.name+'</h1><p class="detail-price">'+EUR(p.price)+' · '+p.unit+'</p>'
+    +'<h1 tabindex="-1">'+p.name+'</h1><p class="detail-price">'+EUR(p.price)+' · '+p.unit+'</p>'
     +'<p class="detail-lede">'+p.summary+'</p><ul class="taste-list">'+p.notes.map(function(note){ return '<li>'+note+'</li>'; }).join('')+'</ul>'
     +'<div class="detail-copy">'+p.detail.map(function(paragraph){ return '<p>'+paragraph+'</p>'; }).join('')+'</div>'+facts(p)+buy(p)
-    +'<p class="detail-note">'+(p.kind==='coffee'?'Roasted Monday and posted the same afternoon. ':'Packed and posted with the next roast. ')+'Postage is free anywhere in the EU.</p></article></div>'+related(p)+'</div></section>';
+    +'<p class="detail-note">'+(p.kind==='coffee'?'Roasted Monday and posted the same afternoon. ':'Packed and posted with the next roast. ')+'Postage is free anywhere in the EU.</p></article></div>';
 }
-function notFoundMarkup(){
-  return '<section class="product-not-found"><span class="eyebrow" style="justify-content:center">Not on this shelf</span><h1 tabindex="-1">We could not find that product.</h1><p>The link may be old, but the full catalog is still here.</p><a class="btn" href="shop.html" data-catalog-route>See all nine products</a></section>';
-}
-function routeId(){
-  var match=location.hash.match(/^#product\/([^/?#]+)$/);
-  if(!match) return null;
-  try { return decodeURIComponent(match[1]); } catch(e){ return ''; }
+function notFoundModalMarkup(){
+  return '<div class="pm-empty"><span class="eyebrow">Not on this shelf</span><h1 tabindex="-1">We could not find that product.</h1>'
+    +'<p>The link may be old, but the full shelf is still here.</p>'
+    +'<button type="button" class="btn" data-catalog-route>See all nine products</button></div>';
 }
 function updateMeta(p,invalid){
   var meta=document.querySelector('meta[name="description"]');
@@ -113,6 +107,11 @@ function applyFilter(value,announce){
   var status=document.getElementById('catalog-results');
   if(status) status.textContent=announce?'Showing '+shown+' '+(shown===1?'product':'products')+'.':'';
 }
+function routeId(){
+  var match=location.hash.match(/^#product\/([^/?#]+)$/);
+  if(!match) return null;
+  try { return decodeURIComponent(match[1]); } catch(e){ return ''; }
+}
 function routeKey(){ return location.pathname+location.search+location.hash; }
 function setScroll(y){
   var html=document.documentElement, previous=html.style.scrollBehavior;
@@ -120,35 +119,57 @@ function setScroll(y){
   scrollTo(0,y);
   html.style.scrollBehavior=previous;
 }
+
+/* ---------- the product dialog ----------
+   Shares the basket/account drawer's disclosure behaviour (panels.js), so it
+   closes on Escape, on an outside click, and whichever of the three opens
+   closes the others. Its own close (any path) pushes the hash back to the
+   bare catalog route so the address bar and the dialog never disagree. */
+function leaveProductRoute(){
+  if(!routeId()) return;
+  var next=location.pathname+location.search;
+  try { history.pushState({view:'catalog',scroll:lastCatalogScroll,focusId:lastCatalogFocus,filter:activeFilter},'',next); }
+  catch(e){ location.hash=''; }
+  renderedRoute=routeKey();
+  updateMeta(null,false);
+}
+var productModal=null;
+if(productPanel&&productBody&&NP.shop&&NP.shop.disclosure){
+  productModal=NP.shop.disclosure(null,productPanel,null,{alwaysScrim:true,onClose:leaveProductRoute});
+  if(productClose) productClose.addEventListener('click',function(){ productModal.close(); });
+}
+
 function render(focusHeading,restoreScroll,focusProduct){
   var id=routeId(), p=id&&byId[id], invalid=id!==null&&!p;
   renderedRoute=routeKey();
-  document.body.classList.toggle('detail-route',!!p||invalid);
-  root.innerHTML=p?detailMarkup(p):(invalid?notFoundMarkup():catalogMarkup());
+  if(!root.querySelector('.catalog-section')){
+    root.innerHTML=catalogMarkup();
+    if(NP.shop&&NP.shop.bindProducts) NP.shop.bindProducts(root);
+  }
+  applyFilter(activeFilter,false);
   updateMeta(p,invalid);
-  if(NP.shop&&NP.shop.bindProducts) NP.shop.bindProducts(root);
-  if(!p&&!invalid) applyFilter(activeFilter,false);
-  setScroll(typeof restoreScroll==='number'?restoreScroll:0);
+  if(p||invalid){
+    if(productBody){
+      productBody.innerHTML=p?modalMarkup(p):notFoundModalMarkup();
+      if(NP.shop&&NP.shop.bindProducts) NP.shop.bindProducts(productBody);
+    }
+    if(productModal) productModal.open();
+  } else if(productModal){
+    productModal.close(false);
+  }
+  if(!p&&!invalid) setScroll(typeof restoreScroll==='number'?restoreScroll:0);
   if(focusHeading){
-    var target=!p&&!invalid&&focusProduct&&byId[focusProduct]
-      ?root.querySelector('.catalog-card[data-id="'+focusProduct+'"] .pdetail')
-      :root.querySelector('h1');
-    if(target&&target.closest('[hidden]')) target=root.querySelector('h1');
+    var target;
+    if(p||invalid){
+      target=productBody&&productBody.querySelector('h1');
+    } else {
+      target=focusProduct&&byId[focusProduct]
+        ?root.querySelector('.catalog-card[data-id="'+focusProduct+'"] .pdetail')
+        :root.querySelector('h1');
+      if(target&&target.closest('[hidden]')) target=root.querySelector('h1');
+    }
     if(target) requestAnimationFrame(function(){ target.focus({preventScroll:true}); });
   }
-}
-function swap(update,after){
-  if(reduce.matches){ update(); if(after) after(); return; }
-  if(document.startViewTransition){
-    document.startViewTransition(update).finished.then(function(){ if(after) after(); });
-    return;
-  }
-  root.classList.add('route-out');
-  setTimeout(function(){
-    update(); root.classList.remove('route-out'); root.classList.add('route-in');
-    setTimeout(function(){ root.classList.remove('route-in'); },300);
-    if(after) after();
-  },160);
 }
 function goProduct(id,rememberFocus){
   var p=byId[id]; if(!p) return;
@@ -158,19 +179,15 @@ function goProduct(id,rememberFocus){
     try { history.replaceState({view:'catalog',scroll:lastCatalogScroll,focusId:lastCatalogFocus,filter:activeFilter},''); } catch(e){}
   }
   var next=location.pathname+location.search+'#product/'+encodeURIComponent(id);
-  swap(function(){
-    try { history.pushState({view:'product',id:id,catalogScroll:lastCatalogScroll,catalogFocus:lastCatalogFocus,filter:activeFilter},'',next); }
-    catch(e){ location.hash='#product/'+encodeURIComponent(id); }
-    render(true);
-  });
+  try { history.pushState({view:'product',id:id,catalogScroll:lastCatalogScroll,catalogFocus:lastCatalogFocus,filter:activeFilter},'',next); }
+  catch(e){ location.hash='#product/'+encodeURIComponent(id); }
+  render(true);
 }
 function goCatalog(){
   var next=location.pathname+location.search;
-  swap(function(){
-    try { history.pushState({view:'catalog',scroll:lastCatalogScroll,focusId:lastCatalogFocus,filter:activeFilter},'',next); }
-    catch(e){ location.hash=''; }
-    render(true,lastCatalogScroll,lastCatalogFocus);
-  });
+  try { history.pushState({view:'catalog',scroll:lastCatalogScroll,focusId:lastCatalogFocus,filter:activeFilter},'',next); }
+  catch(e){ location.hash=''; }
+  render(true,lastCatalogScroll,lastCatalogFocus);
 }
 
 document.addEventListener('click',function(e){
@@ -178,7 +195,6 @@ document.addEventListener('click',function(e){
   if(productLink&&byId[productLink.getAttribute('data-product-route')]){
     if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
     e.preventDefault();
-    if(NP.shop&&NP.shop.basket) NP.shop.basket.close(false);
     goProduct(productLink.getAttribute('data-product-route'),!!productLink.closest('.catalog-card'));
     return;
   }
@@ -210,7 +226,7 @@ function handleHistory(state){
   if(typeof state.focusId==='string') lastCatalogFocus=state.focusId;
   activeFilter=filterValue(state.filter||activeFilter);
   renderedRoute=routeKey();
-  swap(function(){ render(true,restore,routeId()?null:lastCatalogFocus); });
+  render(true,restore,routeId()?null:lastCatalogFocus);
 }
 addEventListener('popstate',function(e){ handleHistory(e.state); });
 addEventListener('hashchange',function(){ handleHistory(history.state); });
